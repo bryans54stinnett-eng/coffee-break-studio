@@ -137,7 +137,7 @@
       <!-- Tabs -->
       <nav aria-label="Studio tools" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" data-tab="story" class="tab-btn tab-active shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">
-          1. Today's Thought
+          1. 10-Min Script
         </button>
         <button type="button" data-tab="titles" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
           2. Titles &amp; Hook Lab
@@ -161,29 +161,31 @@
     <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-medium shadow-lg bg-[var(--primary)] text-[var(--primary-foreground)]"></div>
 
     <!-- ============================================================ -->
-    <!-- TAB 1: TODAY'S THOUGHT (NO SCRIPT / NO TELEPROMPTER)         -->
+    <!-- TAB 1: 10-MINUTE CASUAL READ-THROUGH SCRIPT                  -->
     <!-- ============================================================ -->
     <section id="tab-story" class="tab-panel fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <div>
-          <h2 class="text-sm font-bold">What's on Your Mind Today?</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">No scripts, no teleprompter. Jot a rough thought before hitting record—or ramble what you just talked about for ~10 minutes to get titles &amp; a description.</p>
+          <h2 class="text-sm font-bold">Write a Casual ~10-Minute Script</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Plain, everyday paragraphs to read over before sitting down in the garage, truck, or office. No bullet points, no stiff teleprompter fluff.</p>
         </div>
 
         <div class="space-y-1.5">
-          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">Rough thought (or paste voice-note / what you talked about)</label>
-          <textarea id="storyTopic" rows="4" placeholder="Type it messy or hit the mic on your phone keyboard. e.g., Sitting in the truck thinking about how I always assumed another paycheck was coming..."
+          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">What's on your mind for this video?</label>
+          <textarea id="storyTopic" rows="3" placeholder="e.g., Sitting in the truck thinking about how I always assumed another paycheck was coming..."
             class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">That "free" dog ended up costing more than my truck—and I still wouldn't trade him for anything</textarea>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
           <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Sparks:</span>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="That &quot;free&quot; dog ended up costing more than my truck—and I still wouldn't trade him for anything">Free Dog</button>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
             data-spark="Just been thinking about money at 58 vs. what I thought mattered when I was 25">Money at 58</button>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Bought something cheap for the garage and ended up paying twice to fix it">Garage Lesson</button>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
             data-spark="Sitting here realizing I always thought I'd have another paycheck waiting">Paychecks</button>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="Bought something cheap for the garage and ended up paying twice to fix it">Garage Lesson</button>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
             data-spark="Just checking in with what's been on my mind all week over coffee">Week Check-In</button>
         </div>
@@ -198,17 +200,18 @@
             </select>
           </div>
           <div class="space-y-1">
-            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">When are you using this?</label>
+            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">Target length</label>
             <select id="storyFormat" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
-              <option value="before">Before Recording (~10 min talk)</option>
-              <option value="after">Already Recorded (just need packaging)</option>
+              <option value="10" selected>~10 Minutes (~1,400 words)</option>
+              <option value="12">~12 Minutes (~1,650 words)</option>
+              <option value="5">~5 Minutes (~700 words)</option>
             </select>
           </div>
         </div>
 
         <div class="space-y-1">
-          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">One thing you don't want to forget to say (optional)</label>
-          <input id="storyLesson" type="text" placeholder="e.g., ask folks how they handle it too"
+          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">Specific point or takeaway to weave in (optional)</label>
+          <input id="storyLesson" type="text" placeholder="e.g., Nothing free stays free, but the good ones are worth it"
             value="Nothing 'free' stays free—but the good ones are worth every penny"
             class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)]" />
         </div>
@@ -216,11 +219,11 @@
         <div class="flex flex-wrap gap-2 pt-1">
           <button id="btnBuildBeatSheet" type="button"
             class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
-            Make Sticky Note (Instant · Free)
+            Build ~10-Min Draft (Instant · Free)
           </button>
           <button id="btnAiWriteScript" type="button"
             class="text-xs font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
-            3 Bullets + Titles (Free AI)
+            Write Fresh Script (Free AI)
           </button>
           <button id="btnCopyScriptPrompt" type="button"
             class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
@@ -241,19 +244,22 @@
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">Glance Card (Not a Script)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Prop your phone on the dash, desk, or workbench. Glance once and just talk like you always do.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-sm font-bold">Full Read-Through Script</h2>
+              <span id="storyWordStats" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">0 words · ~0 min</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">Written like normal conversation so you can read it over once, edit any line to sound like you, and just talk.</p>
           </div>
           <div class="flex gap-2">
-            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy</button>
-            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Skip Straight to Titles →</button>
+            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy Script</button>
+            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Next: Titles →</button>
           </div>
         </div>
-        <textarea id="storyOutput" rows="16"
-          class="w-full flex-1 min-h-[320px] text-sm sm:text-base leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          placeholder="Click 'Make Sticky Note' for 3 simple reminders you can glance at before talking off the cuff for ~10 minutes—or skip straight to Titles & Thumbnail if you already recorded!"></textarea>
+        <textarea id="storyOutput" rows="24"
+          class="w-full flex-1 min-h-[460px] text-sm sm:text-base leading-7 rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          placeholder="Your full casual ~10-minute script appears here as normal spoken paragraphs—no bullet points."></textarea>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Already recorded? You don't need this card at all—just type a one-sentence summary of what you talked about, hit <strong>Skip Straight to Titles →</strong>, and knock out your title, thumbnail, and description in two minutes.
+          Tip: Don't memorize it word for word—just read it over with your coffee so the flow sits in your head, tweak anything that doesn't sound like you, and hit record.
         </p>
       </div>
     </section>
@@ -705,7 +711,7 @@ I Always Thought I'd Have Another Paycheck</textarea>
             id: 'demo-1',
             topic: 'That "free" dog ended up costing more than my truck—and I still wouldn\'t trade him for anything',
             location: 'garage',
-            format: 'before',
+            format: '10',
             title: "I'm 58 and That Free Dog Wasn't So Free After All",
             thumb1: 'NOT SO',
             thumb2: 'CHEAP.'
@@ -895,7 +901,7 @@ I Always Thought I'd Have Another Paycheck</textarea>
       }
 
       // ============================================================
-      // TAB 1: TODAY'S THOUGHT (NO SCRIPT / NO TELEPROMPTER)
+      // TAB 1: FULL ~10-MINUTE CASUAL READ-THROUGH SCRIPT
       // ============================================================
       function locationLabel(loc) {
         if (loc === 'truck') return 'the truck';
@@ -903,77 +909,113 @@ I Always Thought I'd Have Another Paycheck</textarea>
         return 'the garage';
       }
 
+      function updateStoryWordStats() {
+        const text = ($('storyOutput').value || '').trim();
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        const mins = words ? Math.max(1, Math.round(words / 138)) : 0;
+        $('storyWordStats').textContent = `${words.toLocaleString()} words · ~${mins} min`;
+      }
+
       function buildStoryPrompt() {
         const topic = $('storyTopic').value.trim();
         const loc = locationLabel($('storyLocation').value);
-        const mode = $('storyFormat').value;
+        const mins = Number($('storyFormat').value) || 10;
+        const targetWords = mins === 5 ? '650 to 750' : mins === 12 ? '1,600 to 1,750' : '1,350 to 1,500';
         const note = $('storyLesson').value.trim();
-        return `You are helping Bryan with his YouTube channel "The Coffee Break with Bryan" (@TheCoffeeBreakwithBryan).
-HOW BRYAN ACTUALLY MAKES VIDEOS:
-- Completely casual, unpolished, NO script and NO teleprompter.
-- He sits in ${loc} with a cup of coffee and just speaks what's on his mind for about 10 minutes.
-- Former brick mason, 58, plainspoken, real-life everyday thoughts (money, work, family, pets, life lessons, gratitude). Zero hype or guru talk.
+        return `Write a FULL casual spoken script for Bryan's YouTube channel "The Coffee Break with Bryan" (@TheCoffeeBreakwithBryan).
 
-Real examples of his video titles:
-- "I'm 58 and That Free Dog Wasn't So Free After All"
-- "I'm 58 and Broke, but I'm a Happy Man"
-- "I Always Thought I'd Have Another Paycheck"
+TARGET LENGTH: ${targetWords} words (about ${mins} minutes spoken aloud at a relaxed, unhurried pace).
 
-What's on his mind today: ${topic}
-Mode: ${mode === 'after' ? 'Already recorded ~10-min talk — just needs titles, thumbnail text, and a short casual description.' : 'About to hit record in ' + loc + ' — just wants 3 tiny reminder bullets to glance at once (NO script, NO timestamps, NO teleprompter lines).'}
-Extra detail not to forget: ${note || 'None'}
+HOW BRYAN SOUNDS:
+- Casual, honest, unpolished everyday speech — like talking to a buddy sitting across from him with a cup of coffee.
+- Sitting in ${loc}.
+- 58-year-old former brick mason. Real-life reflections about money, work, family, dogs, mistakes, getting older, and appreciating simple things.
+- No fake hype, no guru advice, no "smash that like button", no "hey guys welcome back to the channel".
 
-Give me ONLY:
-${mode === 'after' ? '1. A short, natural 2-sentence YouTube description that sounds like a regular guy talking.\n2. A simple comment question.' : '1. 3 short sticky-note bullets (5–10 words each) so Bryan doesn\'t lose his train of thought.\n2. One simple casual question he can ask viewers at the end.'}
-3. 5 honest, casual YouTube title ideas paired with 2–4 word thumbnail text (do NOT repeat title words on the thumbnail).
+TOPIC: ${topic}
+${note ? `SPECIFIC POINT TO WEAVE IN: ${note}` : ''}
 
-DO NOT write a script, cold open, timestamps, or polished YouTuber phrasing.`;
+STRICT FORMAT RULES:
+- Plain, natural spoken paragraphs ONLY.
+- NO bullet points.
+- NO section headers or labels.
+- NO timestamps.
+- NO stage directions like [sip coffee] or [pause].
+- Write it so Bryan can read it over comfortably before hitting record (not stiff teleprompter copy).
+- End naturally with a simple question asking viewers what they think in the comments.`;
       }
 
       function buildOfflineBeatSheet() {
-        const topic = $('storyTopic').value.trim() || "what's been on my mind this week";
+        const topic = ($('storyTopic').value.trim() || "something that has been sitting on my mind all week").replace(/\.+$/, '');
         const loc = locationLabel($('storyLocation').value);
-        const mode = $('storyFormat').value;
-        const note = $('storyLesson').value.trim();
+        const mins = Number($('storyFormat').value) || 10;
+        const note = ($('storyLesson').value.trim() || "Sometimes the things that cost you the most turn out to be the ones worth keeping.").replace(/\.+$/, '');
+        const lowerTopic = topic.charAt(0).toLowerCase() + topic.slice(1);
+        const spotLine = loc === 'the truck'
+          ? "I'm just sitting out here in the truck for a few minutes with my coffee, letting the day slow down before I get moving again."
+          : loc === 'the office'
+          ? "I'm sitting back here in the office with a fresh cup of coffee, and before I get pulled into anything else, I just wanted to talk for a few minutes."
+          : "I'm sitting out here in the garage with a cup of coffee, quiet morning, and I just felt like turning the camera on for a few minutes.";
 
-        if (mode === 'after') {
-          return `READY TO PACKAGE (NO RE-RECORDING NEEDED)
-Location: ${loc.charAt(0).toUpperCase() + loc.slice(1)} · ~10-min casual talk
+        const pIntro = `Well, good morning, everybody. Or afternoon, depending on when you're catching this. Grab yourself a cup of coffee if you've got one handy. ${spotLine} I didn't write out some big fancy production today or try to polish everything up. I just had something running through my head all week, and I figured if I'm thinking about it this much, there's probably somebody else out there thinking about the same kind of thing too.`;
 
-What you talked about:
-${topic}
+        const pTopic = `What I've been thinking about is this: ${lowerTopic}. Now I know how that sounds when you first hear it, and if you'd have told me ten or fifteen years ago that I'd be sitting here at fifty-eight talking about it like this, I probably would have laughed and brushed it off. Back then I was always moving on to the next thing, the next job, the next week, figuring I had all the time in the world to sort the rest of it out later. You know how it goes when your head is down and you're just trying to keep the wheels turning.`;
 
-Next step:
-→ Click "Skip Straight to Titles →" to pick a casual title + 2–4 word thumbnail text, then copy your short description in Tab 5.`;
+        const pMiddle1 = `Funny thing is, life doesn't usually tap you gently on the shoulder when it wants to teach you something. Most of the time it waits until you're right in the middle of it, coffee getting cold, looking around thinking, well, that sure didn't go the way I drew it up in my head. And I think that's the part people don't talk about enough. Everybody online wants to sound like they had a five-year plan and nailed every turn along the way. That's never been my story. Most of the good sense I have today came straight out of stumbling through it, making a few dumb calls, laughing at myself when I could, and trying not to step in the same hole twice.`;
+
+        const pMiddle2 = `When I think back on how I used to handle stuff like this, I can almost smile at my younger self. I used to think being stubborn meant being strong. If something looked like a headache, I'd just muscle through it. If money was tight, I'd tell myself there's another check coming next Friday so don't sweat it too hard. And when you spend fifteen or twenty years working with your hands, showing up early, doing the work, you start believing that's just how the road is always going to look — straight ahead, predictable, same rhythm week after week. Then one day you look up and realize the road took a bend when you weren't even watching.`;
+
+        const pNote = `The thing I really didn't want to forget to say today is simple: ${note.charAt(0).toLowerCase() + note.slice(1)}. It took me a long time to actually believe that, not just nod along when somebody older said it. Because when you're in the thick of it, you're counting dollars, you're counting hours, you're measuring whether something feels fair or easy. It's only when you step back a little bit — sitting quiet in ${loc}, watching the morning roll in — that you realize the things that genuinely matter rarely show up cheap or convenient.`;
+
+        const pStoryExpand = `You know, I've caught myself lately catching up on little memories that I hadn't thought about in years. Conversations with my dad. Long drives home tired as can be with dust on my boots and the radio turned down low. People who helped me out without making a big show of it. And almost every single time I replay those moments, it wasn't the polished stuff that stuck with me. It was the ordinary days. The messy ones. The days where nothing went according to plan, and somehow we got through it anyway and even ended up with a story worth telling later.`;
+
+        const pFiftyEight = `Turning fifty-eight has a funny way of stripping away a lot of the noise. Stuff that would have ruined my whole Tuesday twenty years ago? Half the time I just shrug now and pour another cup. Don't get me wrong, I've still got days where I get frustrated or second-guess myself like anybody else. I'm definitely not sitting here acting like I've got life figured out. Some mornings I feel like I'm just now learning lessons I probably should have picked up at thirty. But there's a kind of quiet relief in finally being honest about where you are, what you've got, and what you actually need to be content.`;
+
+        const pHonest = `I read the comments you all leave on these videos, and honestly, that's half the reason I keep sitting down and hitting record. Sometimes I worry I'm just rambling out loud in ${loc}, talking about ${lowerTopic}, wondering if anybody even cares to listen. And then somebody writes in and says, "Man, I needed to hear that today," or shares their own story from thirty years ago that sounds just like mine. That reminds me we're all carrying a lot more in common than it looks like from the outside. Nobody's really got it all tied up with a neat bow.`;
+
+        const pPerspective = `So if you're going through something right now that feels expensive, or frustrating, or just flat-out different from what you expected — give yourself a little grace. Not everything that throws you off track is a failure. Sometimes it's just the price of learning what actually matters to you at this stage of life. I'd rather be honest and a little rough around the edges than pretend everything's perfect. At the end of the day, peace of mind beats trying to impress people every single time.`;
+
+        const pExtra1 = `And look, I also think we forget how good it is just to pause for ten minutes and let a thought finish all the way through. Everything around us is fast now — quick clips, loud opinions, everybody trying to sell you the next fix before your cup of coffee is even half gone. Taking a slow morning in ${loc} just to think out loud about real life, about ${lowerTopic}, feels kind of old-fashioned in the best way. No rush, no timer buzzing, just regular folks sorting out life the way people used to do leaning over a tailgate or sitting at the kitchen table.`;
+
+        const pExtra2 = `Before I wrap this one up, I'm going to leave myself with that same reminder I started with, because I need to hear it just as much as anybody else does. Slow down enough to appreciate what's right in front of you. Own your mistakes without beating yourself up forever over them. And don't pass up the good things in life just because they turned out to be a little messier or cost a little more than you planned on.`;
+
+        const pNeighbors = `I was thinking about that too the other day when I ran into an old buddy from years back. We stood there talking by the tailgate for twenty minutes and neither one of us talked about fancy cars or big vacations. We talked about our backs hurting a little more in the morning, about how fast the kids grow up, about trying to fix things ourselves instead of tossing them out, and about just being grateful to still wake up on the right side of the dirt. Funny how the older you get, the more those conversations mean to you. You realize pretty quick that half the things people brag about don't actually make a Tuesday morning any better.`;
+
+        const pSimpleLife = `And maybe that's really the whole point of why I enjoy sitting out here in ${loc} and hitting record. There are plenty of channels out there with studio lighting, fancy microphones, and folks reading off giant screens telling you how to fix your whole life in three easy steps. I don't have any of that, and honestly, I don't want it. I'd rather just sit here with a plain cup of coffee, tell you what's genuinely been running through my head about ${lowerTopic}, and let it come out however it comes out. If it helps somebody feel a little less alone with whatever they're carrying today, then it was worth turning the camera on.`;
+
+        const pLookBack = `I still catch myself wishing I could sit down with my thirty-year-old self for just ten minutes. I don't think I'd even lecture him about all the mistakes he was about to make, because honestly, he probably wouldn't listen anyway. I was pretty hard-headed back then. I think I'd just pour him a cup of coffee, tell him to enjoy the quiet moments more, tell him not to take good people or good health for granted, and remind him that the things that test your patience are usually the exact same things that shape you into somebody better down the road.`;
+
+        const pClose = `Anyway, I'll let you get back to your day — I know everybody's got things waiting on them. I really appreciate you pulling up a chair and spending a few minutes with me over coffee today. Let me know down in the comments what you think about all this, or if you've been through something like it yourself. I always enjoy reading what you all have to say. Take care of yourselves, have a good rest of your day, and I'll catch you on the next coffee break.`;
+
+        let paras;
+        if (mins === 5) {
+          paras = [pIntro, pTopic, pNote, pFiftyEight, pHonest, pClose];
+        } else if (mins === 12) {
+          paras = [pIntro, pTopic, pMiddle1, pMiddle2, pNote, pStoryExpand, pNeighbors, pFiftyEight, pLookBack, pSimpleLife, pHonest, pPerspective, pExtra1, pExtra2, pClose];
+        } else {
+          // ~10 minutes (~1,400 words at relaxed conversational pace)
+          paras = [pIntro, pTopic, pMiddle1, pMiddle2, pNote, pStoryExpand, pNeighbors, pFiftyEight, pSimpleLife, pHonest, pPerspective, pExtra1, pClose];
         }
-
-        return `GLANCE CARD — JUST SIT & TALK (~10 MIN)
-Where: ${loc.charAt(0).toUpperCase() + loc.slice(1)}  ·  No script. No teleprompter.
-
-• Start with what's on your mind:
-  ${topic}
-
-• Just tell it how it happened (no need to keep it polished or tidy)
-
-• Don't forget:
-  ${note || 'Share the honest part—what you actually think or feel about it right now.'}
-
-• Whenever you feel done (~8–12 min), wrap up with a quick question:
-  "What do you all think? Let me know in the comments."`;
+        return paras.join('\n\n');
       }
+
+      $('storyOutput').addEventListener('input', updateStoryWordStats);
 
       $('btnBuildBeatSheet').addEventListener('click', () => {
         $('storyOutput').value = buildOfflineBeatSheet();
-        toast('Sticky note ready!');
+        updateStoryWordStats();
+        toast('Full draft ready to read over!');
       });
 
       $('storyLocation').addEventListener('change', () => {
         $('storyOutput').value = buildOfflineBeatSheet();
+        updateStoryWordStats();
         if (typeof rebuildSeo === 'function') rebuildSeo();
       });
 
       $('storyFormat').addEventListener('change', () => {
         $('storyOutput').value = buildOfflineBeatSheet();
+        updateStoryWordStats();
       });
 
       $('btnCopyScriptPrompt').addEventListener('click', () => {
@@ -983,21 +1025,24 @@ Where: ${loc.charAt(0).toUpperCase() + loc.slice(1)}  ·  No script. No teleprom
       $('btnAiWriteScript').addEventListener('click', async () => {
         const prompt = buildStoryPrompt();
         if (apiCfg.provider === 'none' || !apiCfg.apiKey) {
-          copyText(prompt, 'No AI key set — prompt copied to clipboard!');
+          copyText(prompt, 'No AI key set — full script prompt copied!');
           return;
         }
-        $('storyOutput').value = 'Pulling 3 quick reminders + title ideas...';
+        $('storyOutput').value = 'Writing your full ~10-minute casual read-through script...';
+        updateStoryWordStats();
         try {
           const text = await callFreeLLM(prompt);
           $('storyOutput').value = text || buildOfflineBeatSheet();
-          toast('Done with free AI!');
+          updateStoryWordStats();
+          toast('Full script generated with free AI!');
         } catch (err) {
-          $('storyOutput').value = buildOfflineBeatSheet() + `\n\n[Note: Direct AI call failed (${err.message}). Check your API key, model name, or daily free rate limit. You can also click "Copy Prompt for ChatGPT/Gemini" anytime!]`;
-          toast('Fell back to offline sticky note.');
+          $('storyOutput').value = buildOfflineBeatSheet();
+          updateStoryWordStats();
+          toast(`AI failed (${err.message}) — loaded offline draft.`);
         }
       });
 
-      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Copied!'));
+      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Script copied!'));
       $('btnSendStoryToTitles').addEventListener('click', () => {
         const topic = $('storyTopic').value.trim();
         if (topic) {
@@ -1012,8 +1057,9 @@ Where: ${loc.charAt(0).toUpperCase() + loc.slice(1)}  ·  No script. No teleprom
         btn.addEventListener('click', () => {
           $('storyTopic').value = btn.dataset.spark;
           $('storyOutput').value = buildOfflineBeatSheet();
+          updateStoryWordStats();
           if (typeof rebuildSeo === 'function') rebuildSeo();
-          toast('Loaded thought!');
+          toast('Loaded full draft!');
         });
       });
 
@@ -1037,11 +1083,12 @@ Where: ${loc.charAt(0).toUpperCase() + loc.slice(1)}  ·  No script. No teleprom
           if (!d) return;
           $('storyTopic').value = d.topic || '';
           if (d.location) $('storyLocation').value = d.location;
-          if (d.format && (d.format === 'before' || d.format === 'after')) $('storyFormat').value = d.format;
+          if (d.format && ['5', '10', '12'].includes(String(d.format))) $('storyFormat').value = String(d.format);
           if (d.title) $('inputVideoTitle').value = d.title;
           if (d.thumb1) { $('inputThumbLine1').value = d.thumb1; $('thumbText1').value = d.thumb1; }
           if (d.thumb2) { $('inputThumbLine2').value = d.thumb2; $('thumbText2').value = d.thumb2; }
           $('storyOutput').value = buildOfflineBeatSheet();
+          updateStoryWordStats();
           scorePairing();
           drawThumb();
           toast('Draft loaded!');
@@ -2026,11 +2073,12 @@ Thanks for stopping by The Coffee Break with Bryan (@TheCoffeeBreakwithBryan) �
           $('thumbText1').value = t.thumb1;
           $('thumbText2').value = t.thumb2;
           $('storyOutput').value = buildOfflineBeatSheet();
+          updateStoryWordStats();
           scorePairing();
           drawThumb();
           rebuildSeo();
           switchTab('story');
-          toast('Loaded topic across all tabs!');
+          toast('Loaded full script across all tabs!');
         }));
       }
 
@@ -2059,6 +2107,7 @@ Thanks for stopping by The Coffee Break with Bryan (@TheCoffeeBreakwithBryan) �
       // Initialize
       updateAiBadge();
       $('storyOutput').value = buildOfflineBeatSheet();
+      updateStoryWordStats();
       renderDrafts();
       scorePairing();
       generateTitleIdeas();

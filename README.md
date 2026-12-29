@@ -3,7 +3,7 @@
 A 100% free, browser-based YouTube Creator Studio tailored for **The Coffee Break with Bryan** (`@TheCoffeeBreakwithBryan`).
 
 ## Features
-- **Today's Thought (No Script, No Teleprompter):** Built for casual ~10-minute talks from the garage, truck, or office—turn a rough thought into a 3-bullet glance card or skip straight to titles & descriptions after recording.
+- **10-Min Read-Through Script (No Bullets):** Generates a full ~1,400-word casual spoken script in plain everyday paragraphs (~5, ~10, or ~12 min) tailored to filming in the garage, truck, or office—plus a free AI prompt for fresh custom scripts.
 - **Titles & Hook Lab:** Title + thumbnail text pairings modeled on real-life storytelling formats, with a live 0–100 synergy checker (length, first-person voice, curiosity twist, word count, duplicate-word warning).
 - **1280×720 Thumbnail Maker:** Upload a photo/video frame or pick built-in coffee/garage/truck/office backdrops, style bold text/badges/arrows/timestamp guides, and export full-resolution PNGs. Also supports optional free AI backgrounds via Pollinations.ai.
 - **Feed Preview & A/B Compare:** Preview your thumbnail + title inside mock Home, Search, Mobile, and A/B feeds in both YouTube Dark and Light mode.
