@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Coffee Break with Bryan — Free Creator Studio</title>
+  <meta name="description" content="Free YouTube Creator Studio tailored for The Coffee Break with Bryan (@TheCoffeeBreakwithBryan). Story beats, title & thumbnail lab, 1280x720 PNG thumbnail maker, feed previewer, and SEO checklist." />
+  <meta name="theme-color" content="#1b1410" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%238d5524'/%3E%3Ctext x='32' y='40' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3ECB%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #14100d;
+      --card: #1e1814;
+      --content: #28201b;
+      --border: #3a2f27;
+      --card-border: #322821;
+      --foreground: #f5ede6;
+      --muted-foreground: #b8a696;
+      --placeholder: #8a7869;
+      --primary: #d4894a;
+      --primary-foreground: #17100b;
+      --secondary: #342820;
+      --secondary-foreground: #f3e2d2;
+      --link: #e6a972;
+      --success: #2ea043;
+      --warning: #d29922;
+      --error: #f85149;
+    }
+    :root[data-theme="light"] {
+      --background: #f6f1eb;
+      --card: #ffffff;
+      --content: #faf6f1;
+      --border: #dfd3c5;
+      --card-border: #ebe2d7;
+      --foreground: #231912;
+      --muted-foreground: #6b5848;
+      --placeholder: #968372;
+      --primary: #8d5524;
+      --primary-foreground: #ffffff;
+      --secondary: #efe4d7;
+      --secondary-foreground: #3a2617;
+      --link: #8d5524;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+    }
+    /* Keep scrollbars subtle and respect theme tokens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    canvas#thumbCanvas { max-width: 100%; height: auto; display: block; }
+    .tab-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .yt-light {
+      --yt-bg: #ffffff;
+      --yt-surface: #f2f2f2;
+      --yt-text: #0f0f0f;
+      --yt-muted: #606060;
+      --yt-border: #e5e5e5;
+    }
+    .yt-dark {
+      --yt-bg: #0f0f0f;
+      --yt-surface: #272727;
+      --yt-text: #f1f1f1;
+      --yt-muted: #aaaaaa;
+      --yt-border: #303030;
+    }
+    .yt-shell {
+      background: var(--yt-bg);
+      color: var(--yt-text);
+      border: 1px solid var(--yt-border);
+    }
+    .yt-muted { color: var(--yt-muted); }
+    .yt-surface { background: var(--yt-surface); }
+    .yt-line { border-color: var(--yt-border); }
+    .yt-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    input[type="range"] { accent-color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--primary); }
+    .fade-in { animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 font-bold text-sm"
+               style="background: linear-gradient(135deg, #6f4e37, #c08552); color: #fff;">
+            CB
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">The Coffee Break with Bryan</h1>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">100% Free Studio</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">@TheCoffeeBreakwithBryan · Real-life stories, shop talks &amp; everyday lessons</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnAppTheme" type="button"
+            class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-medium cursor-pointer"
+            title="Switch Light / Dark Mode">
+            ☀ Light
+          </button>
+          <button id="btnOpenSettings" type="button"
+            class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-90 font-medium flex items-center gap-1.5 cursor-pointer">
+            <span id="aiStatusDot" class="w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span>
+            <span id="aiStatusLabel">Free AI Setup (Offline Ready)</span>
+          </button>
+          <button id="btnSaveProject" type="button"
+            class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-medium cursor-pointer">
+            Save Draft
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav aria-label="Studio tools" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-tab="story" class="tab-btn tab-active shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">
+          1. Story &amp; Script
+        </button>
+        <button type="button" data-tab="titles" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          2. Titles &amp; Hook Lab
+        </button>
+        <button type="button" data-tab="thumb" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          3. Thumbnail Maker
+        </button>
+        <button type="button" data-tab="preview" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          4. Feed Preview &amp; A/B
+        </button>
+        <button type="button" data-tab="seo" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          5. Description &amp; Checklist
+        </button>
+        <button type="button" data-tab="research" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
+          6. Research &amp; Topics
+        </button>
+      </nav>
+    </header>
+
+    <!-- Active Toast -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-medium shadow-lg bg-[var(--primary)] text-[var(--primary-foreground)]"></div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: STORY & SCRIPT BUILDER                                -->
+    <!-- ============================================================ -->
+    <section id="tab-story" class="tab-panel fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div>
+          <h2 class="text-sm font-bold">Start With a Coffee-Break Idea</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Rough memory, lesson, or moment from the shop. Works 100% offline or with a free AI key.</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">What's the story or topic?</label>
+          <textarea id="storyTopic" rows="3" placeholder="e.g., Bought a cheap truck thinking I beat the system, then spent twice as much fixing it in the driveway"
+            class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">That "free" dog ended up costing more than my truck—and I still wouldn't trade him for anything</textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Quick sparks:</span>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="What I thought money was for at 25 vs. what actually makes me happy at 58">Money at 58</button>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="A tool I bought cheap that taught me an expensive lesson in the garage">Cheap Tool Lesson</button>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="The day I realized I couldn't count on another paycheck being there tomorrow">Last Paycheck</button>
+          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+            data-spark="Something my dad told me years ago that didn't make sense until this week">Dad's Advice</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">Format</label>
+            <select id="storyFormat" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+              <option value="coffee">Coffee Talk / Life Lesson (8–12 min)</option>
+              <option value="shop">Short Shop Story (4–6 min)</option>
+              <option value="money">Money &amp; Work Reflection (10–15 min)</option>
+              <option value="reply">Replying to Viewers (6–10 min)</option>
+              <option value="short">YouTube Short (45–60 sec)</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="storyTone" class="text-xs font-medium text-[var(--muted-foreground)]">Tone</label>
+            <select id="storyTone" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+              <option value="Honest & warm, like talking to a buddy in the garage">Honest &amp; Warm</option>
+              <option value="Light self-deprecating humor with a real takeaway">Dry Humor + Lesson</option>
+              <option value="Reflective, grateful, and grounded">Reflective &amp; Grateful</option>
+              <option value="Straight-talking and plainspoken, no sugarcoating">Straight-Talking</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">Main takeaway (optional)</label>
+          <input id="storyLesson" type="text" placeholder="e.g., Sometimes the expensive things are what actually keep you going"
+            value="Nothing 'free' stays free—but the good ones are worth every penny"
+            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+        </div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="btnBuildBeatSheet" type="button"
+            class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Build Story Beats (Instant · Free)
+          </button>
+          <button id="btnAiWriteScript" type="button"
+            class="text-xs font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+            Write Full Script (Free AI)
+          </button>
+          <button id="btnCopyScriptPrompt" type="button"
+            class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
+            Copy Prompt for ChatGPT/Gemini
+          </button>
+        </div>
+
+        <!-- Saved drafts -->
+        <div class="border-t border-[var(--card-border)] pt-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Saved Ideas &amp; Drafts</span>
+            <span id="draftCount" class="text-xs text-[var(--muted-foreground)]">0 saved</span>
+          </div>
+          <div id="draftList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Conversational Story Guide</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Bullet beats so you sound like Bryan—never stiff or scripted.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy Text</button>
+            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Next: Titles →</button>
+          </div>
+        </div>
+        <textarea id="storyOutput" rows="19"
+          class="w-full flex-1 min-h-[340px] text-xs sm:text-sm leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 text-[var(--foreground)] font-mono focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          placeholder="Click 'Build Story Beats' for an instant talking-point outline tailored to your channel, or 'Write Full Script' if you added a free AI key."></textarea>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Tip: Your viewers connect most when you start mid-thought with coffee in hand, tell the plain truth, and ask them a question at the end they can answer from their own life.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: TITLES & THUMBNAIL TEXT LAB                           -->
+    <!-- ============================================================ -->
+    <section id="tab-titles" class="tab-panel hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Title + Thumbnail Text Checker</h2>
+            <span id="scoreBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">— / 100</span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="inputVideoTitle" class="font-medium text-[var(--muted-foreground)]">Video Title</label>
+              <span id="titleCharCount" class="font-mono text-[var(--muted-foreground)]">0 / 70 chars</span>
+            </div>
+            <input id="inputVideoTitle" type="text" value="I'm 58 and That Free Dog Wasn't So Free After All"
+              class="w-full text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-1">
+              <label for="inputThumbLine1" class="text-xs font-medium text-[var(--muted-foreground)]">Thumbnail Line 1</label>
+              <input id="inputThumbLine1" type="text" value="NOT SO"
+                class="w-full text-sm font-bold uppercase rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
+            </div>
+            <div class="space-y-1">
+              <label for="inputThumbLine2" class="text-xs font-medium text-[var(--muted-foreground)]">Thumbnail Line 2</label>
+              <input id="inputThumbLine2" type="text" value="CHEAP."
+                class="w-full text-sm font-bold uppercase rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnFavPair" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">★ Save Pairing</button>
+            <button id="btnSendToThumb" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 cursor-pointer">Open in Thumbnail Maker →</button>
+          </div>
+
+          <!-- Checklist breakdown -->
+          <div id="scoreBreakdown" class="border-t border-[var(--card-border)] pt-3 space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Saved A/B Pairings -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Saved Pairings (A/B Ideas)</h3>
+            <span id="favCount" class="text-xs text-[var(--muted-foreground)]">0</span>
+          </div>
+          <div id="favList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Title &amp; Thumbnail Ideas (Bryan's Style)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Modeled after your winning formats—first-person honesty, curiosity twist, zero clickbait hype.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 items-center">
+          <input id="titleKeyword" type="text" placeholder="Topic phrase (e.g., that free dog, being broke, my old truck)"
+            value="that free dog"
+            class="flex-1 min-w-[200px] text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)]" />
+          <button id="btnGenTitles" type="button"
+            class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+            Generate Ideas (Free)
+          </button>
+          <button id="btnAiTitles" type="button"
+            class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
+            AI Brainstorm
+          </button>
+          <button id="btnCopyTitlePrompt" type="button"
+            class="text-xs px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
+            Copy Prompt
+          </button>
+        </div>
+
+        <div class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2">
+          <strong>Golden rule:</strong> Don't repeat the same words on the thumbnail and the title. Let the thumbnail spark emotion in 2–4 big words, and let the title finish the thought.
+        </div>
+
+        <div id="titleIdeasList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: THUMBNAIL MAKER (1280x720 CANVAS)                     -->
+    <!-- ============================================================ -->
+    <section id="tab-thumb" class="tab-panel hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">1280×720 Thumbnail Canvas</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Exports full-resolution PNG ready for YouTube Studio. Runs 100% in your browser.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <label class="text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer inline-flex items-center gap-1.5">
+              <input id="thumbUpload" type="file" accept="image/*" class="hidden" />
+              Upload Photo
+            </label>
+            <button id="btnExportThumb" type="button"
+              class="text-xs font-medium px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+              Download PNG
+            </button>
+            <button id="btnPinAsA" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Pin as A</button>
+            <button id="btnPinAsB" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Pin as B</button>
+          </div>
+        </div>
+
+        <div class="rounded-lg overflow-hidden border border-[var(--border)] bg-[var(--content)]">
+          <canvas id="thumbCanvas" width="1280" height="720"></canvas>
+        </div>
+
+        <!-- Optional Free AI Background Prompt -->
+        <div class="border border-[var(--border)] rounded-lg p-3 bg-[var(--content)] space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold">Backdrop Presets (Instant · Offline)</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Or upload a frame from your phone/camera</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="bgPresets">
+            <button type="button" data-bg="coffee" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Morning Coffee</button>
+            <button type="button" data-bg="garage" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Shop &amp; Garage</button>
+            <button type="button" data-bg="porch" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Sunrise Porch</button>
+            <button type="button" data-bg="charcoal" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Dark Dramatic</button>
+            <button type="button" data-bg="amber" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Amber Warmth</button>
+            <button type="button" data-bg="cream" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Vintage Paper</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1.5 border-t border-[var(--card-border)]">
+            <input id="aiBgPrompt" type="text" placeholder="Describe a free AI background image..."
+              value="warm sunlit wooden garage workshop with steaming ceramic coffee mug, shallow depth of field, cinematic morning light, no text"
+              class="flex-1 min-w-[200px] text-xs rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[var(--foreground)]" />
+            <button id="btnGenAiBg" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">
+              Try Free AI Image
+            </button>
+            <button id="btnCopyImgPrompt" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:opacity-80 cursor-pointer">
+              Copy Prompt
+            </button>
+          </div>
+          <p id="aiBgStatus" class="text-xs text-[var(--muted-foreground)] hidden"></p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm font-bold">Text &amp; Style Controls</h3>
+
+        <div class="grid grid-cols-1 gap-2">
+          <div>
+            <label for="thumbText1" class="text-xs text-[var(--muted-foreground)]">Line 1</label>
+            <input id="thumbText1" type="text" value="NOT SO" class="w-full text-xs font-bold rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1.5 text-[var(--foreground)]" />
+          </div>
+          <div>
+            <label for="thumbText2" class="text-xs text-[var(--muted-foreground)]">Line 2 (accent line)</label>
+            <input id="thumbText2" type="text" value="CHEAP." class="w-full text-xs font-bold rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1.5 text-[var(--foreground)]" />
+          </div>
+          <div>
+            <label for="thumbBadge" class="text-xs text-[var(--muted-foreground)]">Optional Corner Badge</label>
+            <input id="thumbBadge" type="text" value="AGE 58" placeholder="e.g., REAL TALK, AGE 58" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-1.5 text-[var(--foreground)]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="thumbStyle" class="text-xs text-[var(--muted-foreground)]">Color Style</label>
+            <select id="thumbStyle" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2 py-1.5 text-[var(--foreground)]">
+              <option value="whiteYellow">White + Gold Punch</option>
+              <option value="yellowWhite">Gold + White</option>
+              <option value="whiteRed">White + Red Bar</option>
+              <option value="creamEspresso">Cream + Coffee Pill</option>
+              <option value="pureWhite">Clean White</option>
+            </select>
+          </div>
+          <div>
+            <label for="thumbAlign" class="text-xs text-[var(--muted-foreground)]">Text Layout</label>
+            <select id="thumbAlign" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2 py-1.5 text-[var(--foreground)]">
+              <option value="left">Left Side (Face Right)</option>
+              <option value="right">Right Side (Face Left)</option>
+              <option value="center">Centered Bold</option>
+              <option value="bottom">Bottom Left Stack</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2 border-t border-[var(--card-border)] pt-2.5 text-xs">
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Font Size</span>
+            <input id="thumbFontSize" type="range" min="70" max="175" value="124" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Darken Overlay</span>
+            <input id="thumbShade" type="range" min="0" max="80" value="35" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Warm Coffee Tint</span>
+            <input id="thumbWarmth" type="range" min="0" max="50" value="16" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Photo Zoom</span>
+            <input id="thumbZoom" type="range" min="100" max="220" value="100" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Photo Pan X</span>
+            <input id="thumbPanX" type="range" min="-50" max="50" value="0" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Photo Pan Y</span>
+            <input id="thumbPanY" type="range" min="-50" max="50" value="0" class="w-36" />
+          </label>
+          <label class="flex items-center justify-between gap-2">
+            <span class="text-[var(--muted-foreground)]">Contrast</span>
+            <input id="thumbContrast" type="range" min="70" max="150" value="110" class="w-36" />
+          </label>
+        </div>
+
+        <div class="border-t border-[var(--card-border)] pt-2.5 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="thumbPill" type="checkbox" /> Box behind Line 2</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="thumbArrow" type="checkbox" /> Pointing Arrow</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="thumbFlip" type="checkbox" /> Flip Photo</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="thumbSafeZone" type="checkbox" checked /> Timestamp Guide</label>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button id="btnClearPhoto" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer flex-1">Remove Photo</button>
+          <button id="btnGoPreview" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer flex-1">Preview in Feed →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: YOUTUBE FEED PREVIEW & A/B TESTER                     -->
+    <!-- ============================================================ -->
+    <section id="tab-preview" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold mr-1">View:</span>
+          <button type="button" data-pview="home" class="pview-btn tab-active px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">Home Feed</button>
+          <button type="button" data-pview="search" class="pview-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">Search Result</button>
+          <button type="button" data-pview="mobile" class="pview-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">Mobile</button>
+          <button type="button" data-pview="ab" class="pview-btn px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">A/B Compare</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <label class="flex items-center gap-1.5 text-[var(--muted-foreground)]">
+            Length
+            <input id="previewDuration" type="text" value="11:42" class="w-14 text-xs rounded border border-[var(--border)] bg-[var(--content)] px-1.5 py-1 text-[var(--foreground)] font-mono" />
+          </label>
+          <button id="btnYtThemeToggle" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+            YouTube: Dark
+          </button>
+        </div>
+      </div>
+
+      <div id="ytPreviewBox" class="yt-shell yt-dark rounded-xl p-4 sm:p-5"></div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 5: DESCRIPTION, TAGS & UPLOAD CHECKLIST                  -->
+    <!-- ============================================================ -->
+    <section id="tab-seo" class="tab-panel hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Description, Chapters &amp; Tags Builder</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Natural wording written for real people first, YouTube search second.</p>
+          </div>
+          <button id="btnRebuildSeo" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+            Auto-Fill From Story
+          </button>
+        </div>
+
+        <div class="space-y-1">
+          <label for="seoQuestion" class="text-xs text-[var(--muted-foreground)]">Comment Question (drives conversations)</label>
+          <input id="seoQuestion" type="text" value="Have you ever taken something 'free' that ended up costing you a small fortune? Drop your story in the comments."
+            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="seoDesc" class="font-medium text-[var(--muted-foreground)]">YouTube Description</label>
+            <button type="button" id="btnCopyDesc" class="text-[var(--link)] hover:underline cursor-pointer">Copy Description</button>
+          </div>
+          <textarea id="seoDesc" rows="12"
+            class="w-full text-xs leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 text-[var(--foreground)] font-mono"></textarea>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="seoTags" class="font-medium text-[var(--muted-foreground)]">Video Tags (comma-separated)</label>
+            <span class="flex items-center gap-2">
+              <span id="tagCharCount" class="font-mono text-[var(--muted-foreground)]">0 / 500</span>
+              <button type="button" id="btnCopyTags" class="text-[var(--link)] hover:underline cursor-pointer">Copy Tags</button>
+            </span>
+          </div>
+          <textarea id="seoTags" rows="3"
+            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] p-2.5 text-[var(--foreground)] font-mono"></textarea>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <label for="seoPinned" class="font-medium text-[var(--muted-foreground)]">Suggested Pinned Comment</label>
+            <button type="button" id="btnCopyPinned" class="text-[var(--link)] hover:underline cursor-pointer">Copy Comment</button>
+          </div>
+          <input id="seoPinned" type="text"
+            value="Grab a cup of coffee and tell me yours—what's the most expensive 'free' thing you've ever owned? 👇"
+            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold">Pre-Upload Checklist</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Quick sanity check before hitting Publish.</p>
+          </div>
+          <span id="checkProgress" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">0 / 9</span>
+        </div>
+        <div id="uploadChecklist" class="space-y-2 text-xs"></div>
+        <button id="btnResetChecklist" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer w-full">
+          Reset Checklist for Next Video
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 6: RESEARCH & TOPIC BANK                                 -->
+    <!-- ============================================================ -->
+    <section id="tab-research" class="tab-panel hidden fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-6 space-y-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div>
+            <h2 class="text-sm font-bold">Competitor Title Pattern Analyzer (Free)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Paste 5–10 video titles from your YouTube search results—one per line—to spot what patterns get clicks.</p>
+          </div>
+          <textarea id="competitorInput" rows="7" placeholder="Paste one title per line..."
+            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 text-[var(--foreground)]">I'm 63. Becoming an Adult Orphan Changed Everything.
+I Retired At 64 So I Could Slow Down... But I'm Busier Than Ever
+I Was Laid Off at 63: One Month Later
+Five Things I Don't Like Doing When I'm Retired
+I'm 58 and Broke, but I'm a Happy Man
+I Always Thought I'd Have Another Paycheck</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnAnalyzeCompetitors" type="button" class="text-xs px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+              Analyze Patterns
+            </button>
+            <button id="btnYtLiveSearch" type="button" class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium cursor-pointer">
+              Live YouTube API Search
+            </button>
+          </div>
+          <div id="competitorReport" class="text-xs space-y-2 border-t border-[var(--card-border)] pt-3"></div>
+        </div>
+
+        <div id="ytApiResultsCard" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Live YouTube Search Results</h3>
+            <span id="ytApiMeta" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="ytApiResults" class="space-y-2 text-xs max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div>
+          <h2 class="text-sm font-bold">Coffee Break Topic Bank (Evergreen Ideas)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Tailored to real-life stories, blue-collar roots, money, starting over &amp; honest living. Click any idea to load it into Story Builder.</p>
+        </div>
+        <div id="topicBank" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-3">
+      Made for <strong>The Coffee Break with Bryan</strong> (<a href="https://www.youtube.com/@TheCoffeeBreakwithBryan" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">@TheCoffeeBreakwithBryan</a>) · 100% Free Client-Side Studio
+    </footer>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- FREE AI & YOUTUBE API SETUP MODAL                            -->
+  <!-- ============================================================ -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(0,0,0,0.55);">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-lg w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold">Optional Free API Setup</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Everything works offline without keys. Add a free key only if you want 1-click AI scripts &amp; live YouTube lookup.</p>
+        </div>
+        <button id="btnCloseSettings" type="button" class="text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--content)] cursor-pointer">Close</button>
+      </div>
+
+      <div class="text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+        <div><strong>Privacy:</strong> Keys stay only in this browser (<code>localStorage</code>). No backend, no account, no subscription.</div>
+        <div class="text-[var(--muted-foreground)]"><strong>How it stays free:</strong> This app runs right in your browser with no backend server. Free API keys (Google AI Studio, Groq, OpenRouter, YouTube Data API v3) connect directly from your browser when you click a button.</div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="aiProvider" class="font-medium text-[var(--muted-foreground)]">Free Text AI Provider</label>
+          <select id="aiProvider" class="w-full mt-1 rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+            <option value="none">None (Offline Studio + Copy Prompt)</option>
+            <option value="gemini">Google AI Studio — Gemini (Free Tier, no card)</option>
+            <option value="groq">Groq — Fast Open Models (Free Tier, no card)</option>
+            <option value="openrouter">OpenRouter — :free Models (Free Tier, no card)</option>
+          </select>
+        </div>
+
+        <div id="aiKeyWrap" class="space-y-2">
+          <div>
+            <label for="aiApiKey" class="font-medium text-[var(--muted-foreground)]">AI API Key</label>
+            <input id="aiApiKey" type="password" placeholder="Paste your free API key..."
+              class="w-full mt-1 rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)] font-mono" />
+          </div>
+          <div>
+            <label for="aiModel" class="font-medium text-[var(--muted-foreground)]">Model Name (editable)</label>
+            <input id="aiModel" type="text" placeholder="e.g., gemini-2.5-flash"
+              class="w-full mt-1 rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)] font-mono" />
+            <p class="text-[var(--muted-foreground)] mt-1">Default suggestions: Gemini <code>gemini-2.5-flash</code> · Groq <code>openai/gpt-oss-120b</code> · OpenRouter <code>openrouter/free</code></p>
+          </div>
+        </div>
+
+        <div class="border-t border-[var(--card-border)] pt-3">
+          <label for="ytApiKey" class="font-medium text-[var(--muted-foreground)]">YouTube Data API v3 Key (optional, free 10,000 units/day)</label>
+          <input id="ytApiKey" type="password" placeholder="AIza... (for Live Search in Research tab)"
+            class="w-full mt-1 rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)] font-mono" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnClearKeys" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Clear Keys</button>
+        <button id="btnSaveSettings" type="button" class="text-xs px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'coffeebreak_studio_v1';
+      const KEYS_KEY = 'coffeebreak_keys_v1';
+
+      // Persistent state
+      const defaultState = {
+        drafts: [
+          {
+            id: 'demo-1',
+            topic: 'That "free" dog ended up costing more than my truck—and I still wouldn\'t trade him for anything',
+            format: 'coffee',
+            title: "I'm 58 and That Free Dog Wasn't So Free After All",
+            thumb1: 'NOT SO',
+            thumb2: 'CHEAP.'
+          }
+        ],
+        favs: [
+          { title: "I'm 58 and That Free Dog Wasn't So Free After All", thumb1: 'NOT SO', thumb2: 'CHEAP.' },
+          { title: "I Always Thought I'd Have Another Paycheck", thumb1: 'MY BIG', thumb2: 'MISTAKE' },
+          { title: "I'm Broke Today, but I Know Where My Money Went", thumb1: 'NO', thumb2: 'REGRETS' }
+        ],
+        checklist: {},
+        bgPreset: 'coffee',
+        ytDark: true,
+        pview: 'home',
+        pinA: null,
+        pinB: null
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? Object.assign(structuredClone(fallback), JSON.parse(raw)) : structuredClone(fallback);
+        } catch {
+          return structuredClone(fallback);
+        }
+      }
+
+      const state = loadJSON(STORAGE_KEY, defaultState);
+      const apiCfg = loadJSON(KEYS_KEY, { provider: 'none', apiKey: '', model: 'gemini-2.5-flash', ytKey: '' });
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function saveKeys() {
+        try { localStorage.setItem(KEYS_KEY, JSON.stringify(apiCfg)); } catch {}
+        updateAiBadge();
+      }
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer;
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      async function copyText(text, label = 'Copied!') {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(label);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          toast(label);
+        }
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      function switchTab(tabId) {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === tabId;
+          b.classList.toggle('tab-active', active);
+          if (active) {
+            b.classList.remove('bg-[var(--content)]', 'text-[var(--foreground)]');
+          } else {
+            b.classList.add('bg-[var(--content)]', 'text-[var(--foreground)]');
+          }
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => {
+          p.classList.toggle('hidden', p.id !== `tab-${tabId}`);
+        });
+        if (tabId === 'thumb') drawThumb();
+        if (tabId === 'preview') {
+          captureCurrentThumbToPreview();
+          renderPreview();
+        }
+      }
+
+      // Settings Modal
+      function updateAiBadge() {
+        const dot = $('aiStatusDot');
+        const label = $('aiStatusLabel');
+        if (apiCfg.provider !== 'none' && apiCfg.apiKey) {
+          dot.style.background = 'var(--success)';
+          const names = { gemini: 'Gemini', groq: 'Groq', openrouter: 'OpenRouter' };
+          label.textContent = `Free AI: ${names[apiCfg.provider] || 'Connected'}`;
+        } else {
+          dot.style.background = 'var(--muted-foreground)';
+          label.textContent = 'Free AI Setup (Offline Ready)';
+        }
+      }
+
+      function syncSettingsForm() {
+        $('aiProvider').value = apiCfg.provider;
+        $('aiApiKey').value = apiCfg.apiKey || '';
+        $('aiModel').value = apiCfg.model || 'gemini-2.5-flash';
+        $('ytApiKey').value = apiCfg.ytKey || '';
+        $('aiKeyWrap').classList.toggle('hidden', apiCfg.provider === 'none');
+      }
+
+      $('aiProvider').addEventListener('change', (e) => {
+        const p = e.target.value;
+        $('aiKeyWrap').classList.toggle('hidden', p === 'none');
+        if (p === 'gemini') $('aiModel').value = 'gemini-2.5-flash';
+        if (p === 'groq') $('aiModel').value = 'openai/gpt-oss-120b';
+        if (p === 'openrouter') $('aiModel').value = 'openrouter/free';
+      });
+
+      $('btnOpenSettings').addEventListener('click', () => {
+        syncSettingsForm();
+        $('settingsModal').classList.remove('hidden');
+      });
+      $('btnCloseSettings').addEventListener('click', () => $('settingsModal').classList.add('hidden'));
+      $('settingsModal').addEventListener('click', (e) => {
+        if (e.target.id === 'settingsModal') $('settingsModal').classList.add('hidden');
+      });
+      $('btnSaveSettings').addEventListener('click', () => {
+        apiCfg.provider = $('aiProvider').value;
+        apiCfg.apiKey = $('aiApiKey').value.trim();
+        apiCfg.model = $('aiModel').value.trim() || 'gemini-2.5-flash';
+        apiCfg.ytKey = $('ytApiKey').value.trim();
+        saveKeys();
+        $('settingsModal').classList.add('hidden');
+        toast('Settings saved locally!');
+      });
+      $('btnClearKeys').addEventListener('click', () => {
+        apiCfg.provider = 'none';
+        apiCfg.apiKey = '';
+        apiCfg.ytKey = '';
+        saveKeys();
+        syncSettingsForm();
+        toast('Keys cleared.');
+      });
+
+      async function callFreeLLM(prompt) {
+        if (apiCfg.provider === 'none' || !apiCfg.apiKey) {
+          throw new Error('NO_KEY');
+        }
+        if (apiCfg.provider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(apiCfg.model)}:generateContent?key=${encodeURIComponent(apiCfg.apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+        const endpoint = apiCfg.provider === 'groq'
+          ? 'https://api.groq.com/openai/v1/chat/completions'
+          : 'https://openrouter.ai/api/v1/chat/completions';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiCfg.apiKey}`
+          },
+          body: JSON.stringify({
+            model: apiCfg.model,
+            messages: [{ role: 'user', content: prompt }]
+          })
+        });
+        if (!res.ok) throw new Error(`AI API HTTP ${res.status}`);
+        const data = await res.json();
+        return data?.choices?.[0]?.message?.content || '';
+      }
+
+      // ============================================================
+      // TAB 1: STORY & SCRIPT BUILDER
+      // ============================================================
+      function buildStoryPrompt() {
+        const topic = $('storyTopic').value.trim();
+        const fmt = $('storyFormat').options[$('storyFormat').selectedIndex].text;
+        const tone = $('storyTone').value;
+        const lesson = $('storyLesson').value.trim();
+        return `You are helping Bryan write a conversational talking-point outline and natural script for his YouTube channel "The Coffee Break with Bryan" (@TheCoffeeBreakwithBryan).
+Channel style: Warm, real-life stories filmed casually over coffee in his shop/garage. Everyday reflections from a grounded 58-year-old former brick mason—money, work, family, pets, lessons learned the hard way, gratitude, no fake guru hype.
+Real examples of his titles:
+- "I'm 58 and That Free Dog Wasn't So Free After All"
+- "I'm 58 and Broke, but I'm a Happy Man"
+- "I Always Thought I'd Have Another Paycheck"
+
+Video format: ${fmt}
+Tone: ${tone}
+Story/topic: ${topic}
+Main takeaway: ${lesson || 'Natural life lesson that comes out of the story'}
+
+Please produce:
+1. A strong opening hook (first 15–20 seconds, sounds natural spoken aloud with coffee in hand)
+2. 4–5 conversational story beats (bullet points Bryan can riff from naturally, plus a couple of memorable lines)
+3. The honest twist or lesson
+4. A warm closing question that makes viewers want to share their own story in the comments
+5. 5 YouTube title ideas paired with 2–4 word thumbnail overlay text (do NOT repeat words from the title on the thumbnail).`;
+      }
+
+      function buildOfflineBeatSheet() {
+        const topic = $('storyTopic').value.trim() || 'something that happened this week in the shop';
+        const fmt = $('storyFormat').value;
+        const lesson = $('storyLesson').value.trim() || "The real lessons usually show up after you've already paid for them.";
+        const shortMode = fmt === 'short';
+
+        if (shortMode) {
+          return `=== YOUTUBE SHORT OUTLINE (45–60 sec) ===
+THE COFFEE BREAK WITH BRYAN
+
+[0:00–0:04] HOOK (no "hey guys", jump right in)
+"I've got to tell you something quick before my coffee gets cold—${topic.toLowerCase()}."
+
+[0:04–0:22] THE SETUP
+• Set the scene in 2 quick sentences (where you were, what you thought was going to happen).
+• Name one concrete detail (a dollar amount, a tool, a look on someone's face).
+
+[0:22–0:42] THE TWIST
+• What actually happened vs. what you expected.
+• Short pause + dry smile. Let the line breathe.
+
+[0:42–0:55] TAKEAWAY + LOOP/COMMENT
+"${lesson}"
+"Be honest—would you have done it again?"`;
+        }
+
+        const timeLabel = fmt === 'shop' ? '4–6 min' : fmt === 'money' ? '10–15 min' : fmt === 'reply' ? '6–10 min' : '8–12 min';
+        return `=== COFFEE BREAK STORY BEATS (${timeLabel}) ===
+TOPIC: ${topic}
+
+[0:00–0:25] COLD OPEN HOOK (skip the long intro!)
+• Sip coffee, look right into the lens:
+  "Let me be straight with you… ${topic}."
+• Promise the real story: "And stick around for a minute, because it taught me something I wish I'd figured out twenty years ago."
+
+[0:25–2:00] 1. THE "BEFORE" PICTURE
+• Set the scene casually (the shop, morning coffee, what was going on in your week).
+• Mention what you *assumed* would happen when you started.
+• One real detail viewers can picture (time of day, weather, exact price, smell of coffee).
+
+[2:00–4:30] 2. WHERE IT WENT SIDEWAYS
+• Tell the moment things didn't go as planned.
+• Be honest about your own part in it—your viewers love that you don't pretend to have it all figured out.
+• Drop a light joke or shake your head at your younger self.
+
+[4:30–7:00] 3. THE HONEST REALIZATION
+• Bring it back to the lesson: "${lesson}"
+• Connect it to everyday life (work, paychecks, aging well, family, or knowing what's actually worth keeping).
+
+[7:00–END] 4. COFFEE-TABLE WRAP-UP & QUESTION
+• Keep it warm and plainspoken:
+  "Maybe I'm wrong, maybe you've been right there too. Grab another cup and tell me in the comments—have you ever had one of those moments?"
+• Mention next video naturally without a hard sales pitch.
+
+---
+SUGGESTED CHAPTERS:
+0:00 Grab a Coffee
+0:30 How It All Started
+2:15 Where It Went Sideways
+4:45 What I Learned From It
+7:15 Your Turn in the Comments`;
+      }
+
+      $('btnBuildBeatSheet').addEventListener('click', () => {
+        $('storyOutput').value = buildOfflineBeatSheet();
+        toast('Story beats ready!');
+      });
+
+      $('btnCopyScriptPrompt').addEventListener('click', () => {
+        copyText(buildStoryPrompt(), 'Prompt copied! Paste into Gemini/ChatGPT.');
+      });
+
+      $('btnAiWriteScript').addEventListener('click', async () => {
+        const prompt = buildStoryPrompt();
+        if (apiCfg.provider === 'none' || !apiCfg.apiKey) {
+          copyText(prompt, 'No AI key set — prompt copied to clipboard!');
+          return;
+        }
+        $('storyOutput').value = 'Writing script in Bryan\'s voice...';
+        try {
+          const text = await callFreeLLM(prompt);
+          $('storyOutput').value = text || buildOfflineBeatSheet();
+          toast('Script generated with free AI!');
+        } catch (err) {
+          $('storyOutput').value = buildOfflineBeatSheet() + `\n\n[Note: Direct AI call failed (${err.message}). Check your API key, model name, or daily free rate limit. You can also click "Copy Prompt for ChatGPT/Gemini" anytime!]`;
+          toast('Fell back to offline beat sheet.');
+        }
+      });
+
+      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Story copied!'));
+      $('btnSendStoryToTitles').addEventListener('click', () => {
+        const topic = $('storyTopic').value.trim();
+        if (topic) {
+          const shortTopic = topic.split(/[,—.;]/)[0].trim().slice(0, 42);
+          $('titleKeyword').value = shortTopic;
+          generateTitleIdeas();
+        }
+        switchTab('titles');
+      });
+
+      document.querySelectorAll('.spark-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $('storyTopic').value = btn.dataset.spark;
+          $('storyOutput').value = buildOfflineBeatSheet();
+          toast('Loaded topic spark!');
+        });
+      });
+
+      function renderDrafts() {
+        $('draftCount').textContent = `${state.drafts.length} saved`;
+        const box = $('draftList');
+        if (!state.drafts.length) {
+          box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">No saved drafts yet.</p>`;
+          return;
+        }
+        box.innerHTML = state.drafts.map((d, i) => `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs">
+            <button type="button" class="load-draft text-left truncate flex-1 hover:underline cursor-pointer" data-idx="${i}">
+              ${escapeHtml(d.title || d.topic)}
+            </button>
+            <button type="button" class="del-draft text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer" data-idx="${i}" aria-label="Delete">✕</button>
+          </div>
+        `).join('');
+        box.querySelectorAll('.load-draft').forEach(b => b.addEventListener('click', () => {
+          const d = state.drafts[Number(b.dataset.idx)];
+          if (!d) return;
+          $('storyTopic').value = d.topic || '';
+          if (d.format) $('storyFormat').value = d.format;
+          if (d.title) $('inputVideoTitle').value = d.title;
+          if (d.thumb1) { $('inputThumbLine1').value = d.thumb1; $('thumbText1').value = d.thumb1; }
+          if (d.thumb2) { $('inputThumbLine2').value = d.thumb2; $('thumbText2').value = d.thumb2; }
+          scorePairing();
+          drawThumb();
+          toast('Draft loaded!');
+        }));
+        box.querySelectorAll('.del-draft').forEach(b => b.addEventListener('click', () => {
+          state.drafts.splice(Number(b.dataset.idx), 1);
+          saveState();
+          renderDrafts();
+        }));
+      }
+
+      $('btnSaveProject').addEventListener('click', () => {
+        const entry = {
+          id: 'd-' + Date.now(),
+          topic: $('storyTopic').value.trim(),
+          format: $('storyFormat').value,
+          title: $('inputVideoTitle').value.trim(),
+          thumb1: $('inputThumbLine1').value.trim(),
+          thumb2: $('inputThumbLine2').value.trim()
+        };
+        state.drafts.unshift(entry);
+        state.drafts = state.drafts.slice(0, 20);
+        saveState();
+        renderDrafts();
+        toast('Draft saved in browser!');
+      });
+
+      // ============================================================
+      // TAB 2: TITLES & THUMBNAIL TEXT LAB
+      // ============================================================
+      const STOP_WORDS = new Set(['a','an','the','and','or','but','in','on','at','to','for','of','with','is','it','my','i','im',"i'm",'was','not','so','be','me','you','your','that','this','all','just']);
+
+      function scorePairing() {
+        const title = $('inputVideoTitle').value.trim();
+        const t1 = $('inputThumbLine1').value.trim();
+        const t2 = $('inputThumbLine2').value.trim();
+        const thumbText = `${t1} ${t2}`.trim();
+        $('titleCharCount').textContent = `${title.length} / 70 chars`;
+
+        const checks = [];
+        let score = 0;
+
+        // 1. Title length
+        if (title.length >= 36 && title.length <= 62) {
+          score += 20;
+          checks.push(['ok', `Great length (${title.length} chars) — fits cleanly on mobile & desktop.`]);
+        } else if (title.length > 62 && title.length <= 75) {
+          score += 12;
+          checks.push(['warn', `Slightly long (${title.length} chars) — mobile may trim the ending.`]);
+        } else {
+          score += 6;
+          checks.push(['warn', `${title.length} chars — aim for 36–62 characters for strongest readability.`]);
+        }
+
+        // 2. First-person storytelling voice
+        const firstPerson = /\b(i|i'm|im|i'd|my|me|we|dad|mom)\b/i.test(title);
+        if (firstPerson) {
+          score += 20;
+          checks.push(['ok', 'Personal first-person voice — matches Bryan\'s strongest audience connection.']);
+        } else {
+          checks.push(['warn', 'Consider adding a personal angle ("I", "My", "I\'m 58") so it sounds like your story.']);
+        }
+
+        // 3. Twist / curiosity / contrast
+        const hasTwist = /\b(but|until|wasn't|didn't|never|free|broke|wrong|thought|finally|after all|secret|mistake|truth|happy|still)\b/i.test(title) || title.includes('…') || title.includes('...');
+        if (hasTwist) {
+          score += 20;
+          checks.push(['ok', 'Has a curiosity twist or honest contrast that invites the click.']);
+        } else {
+          checks.push(['warn', 'Add a small contrast/twist (e.g., "but…", "wasn\'t…", "until…") to spark curiosity.']);
+        }
+
+        // 4. Thumbnail word count
+        const tWords = thumbText ? thumbText.split(/\s+/).filter(Boolean) : [];
+        if (tWords.length >= 2 && tWords.length <= 4) {
+          score += 20;
+          checks.push(['ok', `Punchy thumbnail text (${tWords.length} words) — readable on a phone screen.`]);
+        } else if (tWords.length === 1 || tWords.length === 5) {
+          score += 12;
+          checks.push(['warn', `Thumbnail has ${tWords.length} word(s) — 2 to 4 bold words is usually the sweet spot.`]);
+        } else {
+          score += 4;
+          checks.push(['warn', `${tWords.length} words on thumbnail — cut it down so viewers can read it in 1 second.`]);
+        }
+
+        // 5. Synergy (no duplicate meaningful words between title and thumbnail)
+        const titleWords = new Set(title.toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w)));
+        const overlaps = tWords.map(w => w.toLowerCase().replace(/[^a-z0-9']/g, '')).filter(w => w.length > 2 && !STOP_WORDS.has(w) && titleWords.has(w));
+        if (overlaps.length === 0 && tWords.length > 0) {
+          score += 20;
+          checks.push(['ok', 'Zero repeated keywords — thumbnail and title complement each other!']);
+        } else if (overlaps.length > 0) {
+          score += 7;
+          checks.push(['warn', `Repeated word(s) on thumbnail: "${overlaps.join(', ')}". Swap for fresh words that add curiosity.`]);
+        }
+
+        $('scoreBadge').textContent = `${score} / 100`;
+        $('scoreBadge').style.background = score >= 80 ? 'var(--success)' : score >= 55 ? 'var(--warning)' : 'var(--secondary)';
+        $('scoreBadge').style.color = score >= 55 ? '#fff' : 'var(--secondary-foreground)';
+
+        $('scoreBreakdown').innerHTML = checks.map(([kind, msg]) => `
+          <div class="flex items-start gap-2">
+            <span class="shrink-0 font-bold" style="color:${kind === 'ok' ? 'var(--success)' : 'var(--warning)'};">${kind === 'ok' ? '✓' : '•'}</span>
+            <span>${escapeHtml(msg)}</span>
+          </div>
+        `).join('');
+      }
+
+      ['inputVideoTitle', 'inputThumbLine1', 'inputThumbLine2'].forEach(id => {
+        $(id).addEventListener('input', () => {
+          scorePairing();
+          if (id === 'inputThumbLine1') $('thumbText1').value = $('inputThumbLine1').value;
+          if (id === 'inputThumbLine2') $('thumbText2').value = $('inputThumbLine2').value;
+        });
+      });
+
+      function cleanSubject(raw) {
+        return (raw || 'that day in the shop').trim().replace(/[.!?]+$/, '');
+      }
+
+      function generateTitleIdeas() {
+        const kw = cleanSubject($('titleKeyword').value);
+        const cap = kw.charAt(0).toUpperCase() + kw.slice(1);
+        const ideas = [
+          { title: `I'm 58 and ${cap} Taught Me a Lesson`, t1: 'HARD', t2: 'TRUTH' },
+          { title: `I Thought ${cap} Was a Good Idea… Until This`, t1: 'BAD', t2: 'IDEA.' },
+          { title: `What Nobody Tells You About ${cap}`, t1: 'REAL', t2: 'TALK' },
+          { title: `${cap} Wasn't What I Expected at All`, t1: 'PLOT', t2: 'TWIST' },
+          { title: `I'm Broke, Honest, and Wrong About ${cap}`, t1: 'MY', t2: 'FAULT' },
+          { title: `Grab a Coffee: Let's Talk About ${cap}`, t1: 'COFFEE', t2: 'CHAT' },
+          { title: `Why I Finally Changed My Mind on ${cap}`, t1: 'NEVER', t2: 'AGAIN' },
+          { title: `I Wish My Dad Had Warned Me About ${cap}`, t1: 'TOO', t2: 'LATE' }
+        ];
+        renderTitleIdeas(ideas);
+      }
+
+      function renderTitleIdeas(ideas) {
+        const box = $('titleIdeasList');
+        box.innerHTML = ideas.map((it, i) => `
+          <div class="border border-[var(--border)] bg-[var(--content)] rounded-lg p-3 flex flex-col justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold leading-snug">${escapeHtml(it.title)}</div>
+              <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">
+                <span class="text-[var(--muted-foreground)]">Thumb:</span>
+                <span class="font-bold uppercase">${escapeHtml(it.t1)} ${escapeHtml(it.t2)}</span>
+              </div>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" class="use-idea text-xs px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer flex-1" data-idx="${i}">Use This</button>
+              <button type="button" class="save-idea text-xs px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] cursor-pointer" data-idx="${i}">★</button>
+            </div>
+          </div>
+        `).join('');
+        box.querySelectorAll('.use-idea').forEach(b => b.addEventListener('click', () => {
+          const it = ideas[Number(b.dataset.idx)];
+          $('inputVideoTitle').value = it.title;
+          $('inputThumbLine1').value = it.t1;
+          $('inputThumbLine2').value = it.t2;
+          $('thumbText1').value = it.t1;
+          $('thumbText2').value = it.t2;
+          scorePairing();
+          drawThumb();
+          toast('Loaded into Checker & Thumbnail Maker!');
+        }));
+        box.querySelectorAll('.save-idea').forEach(b => b.addEventListener('click', () => {
+          const it = ideas[Number(b.dataset.idx)];
+          state.favs.unshift({ title: it.title, thumb1: it.t1, thumb2: it.t2 });
+          saveState();
+          renderFavs();
+          toast('Saved to A/B ideas!');
+        }));
+      }
+
+      $('btnGenTitles').addEventListener('click', generateTitleIdeas);
+
+      function buildTitlePrompt() {
+        const kw = cleanSubject($('titleKeyword').value);
+        return `Generate 8 authentic YouTube video titles paired with 2-4 word thumbnail text for "The Coffee Break with Bryan" (a warm, honest 58-year-old former brick mason sharing real-life stories from his shop/garage over coffee).
+Topic: ${kw}
+Rules:
+- Avoid clickbait hype ("INSANE!", "SHOCKING!", "YOU WON'T BELIEVE").
+- Use Bryan's real-talk style (e.g., "I'm 58 and That Free Dog Wasn't So Free After All", "I Always Thought I'd Have Another Paycheck").
+- Do NOT repeat words from the video title in the thumbnail text.
+Return STRICT JSON array only: [{"title":"...","t1":"WORD","t2":"WORD"}]`;
+      }
+
+      $('btnCopyTitlePrompt').addEventListener('click', () => copyText(buildTitlePrompt(), 'Title prompt copied!'));
+
+      $('btnAiTitles').addEventListener('click', async () => {
+        if (apiCfg.provider === 'none' || !apiCfg.apiKey) {
+          copyText(buildTitlePrompt(), 'No AI key set — title prompt copied!');
+          return;
+        }
+        try {
+          toast('Brainstorming with free AI...');
+          const raw = await callFreeLLM(buildTitlePrompt());
+          const match = raw.match(/\[[\s\S]*\]/);
+          if (match) {
+            const parsed = JSON.parse(match[0]);
+            if (Array.isArray(parsed) && parsed.length) {
+              renderTitleIdeas(parsed.slice(0, 8).map(x => ({
+                title: String(x.title || ''),
+                t1: String(x.t1 || '').toUpperCase(),
+                t2: String(x.t2 || '').toUpperCase()
+              })));
+              toast('Fresh AI titles ready!');
+              return;
+            }
+          }
+          generateTitleIdeas();
+        } catch (err) {
+          toast(`AI call failed (${err.message}) — showing built-in ideas.`);
+          generateTitleIdeas();
+        }
+      });
+
+      function renderFavs() {
+        $('favCount').textContent = state.favs.length;
+        const box = $('favList');
+        if (!state.favs.length) {
+          box.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">Save pairings here to compare later.</p>`;
+          return;
+        }
+        box.innerHTML = state.favs.map((f, i) => `
+          <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-center justify-between gap-2 text-xs">
+            <button type="button" class="load-fav text-left flex-1 min-w-0 cursor-pointer" data-idx="${i}">
+              <div class="font-medium truncate">${escapeHtml(f.title)}</div>
+              <div class="text-[var(--muted-foreground)] uppercase">${escapeHtml(f.thumb1)} ${escapeHtml(f.thumb2)}</div>
+            </button>
+            <button type="button" class="del-fav text-[var(--muted-foreground)] hover:text-[var(--error)] px-1 cursor-pointer" data-idx="${i}">✕</button>
+          </div>
+        `).join('');
+        box.querySelectorAll('.load-fav').forEach(b => b.addEventListener('click', () => {
+          const f = state.favs[Number(b.dataset.idx)];
+          $('inputVideoTitle').value = f.title;
+          $('inputThumbLine1').value = f.thumb1;
+          $('inputThumbLine2').value = f.thumb2;
+          $('thumbText1').value = f.thumb1;
+          $('thumbText2').value = f.thumb2;
+          scorePairing();
+          drawThumb();
+          toast('Loaded saved pairing!');
+        }));
+        box.querySelectorAll('.del-fav').forEach(b => b.addEventListener('click', () => {
+          state.favs.splice(Number(b.dataset.idx), 1);
+          saveState();
+          renderFavs();
+        }));
+      }
+
+      $('btnFavPair').addEventListener('click', () => {
+        state.favs.unshift({
+          title: $('inputVideoTitle').value.trim(),
+          thumb1: $('inputThumbLine1').value.trim(),
+          thumb2: $('inputThumbLine2').value.trim()
+        });
+        saveState();
+        renderFavs();
+        toast('Pairing saved!');
+      });
+
+      $('btnSendToThumb').addEventListener('click', () => {
+        $('thumbText1').value = $('inputThumbLine1').value;
+        $('thumbText2').value = $('inputThumbLine2').value;
+        switchTab('thumb');
+      });
+
+      // ============================================================
+      // TAB 3: THUMBNAIL MAKER (1280x720 CANVAS)
+      // ============================================================
+      const canvas = $('thumbCanvas');
+      const ctx = canvas.getContext('2d');
+      let uploadedImg = null;
+
+      function drawBackdrop(preset) {
+        const w = 1280, h = 720;
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        if (preset === 'coffee') {
+          g.addColorStop(0, '#2b1b12');
+          g.addColorStop(0.55, '#5b3a24');
+          g.addColorStop(1, '#b87d4b');
+        } else if (preset === 'garage') {
+          g.addColorStop(0, '#181c20');
+          g.addColorStop(0.5, '#30363c');
+          g.addColorStop(1, '#5c4b3b');
+        } else if (preset === 'porch') {
+          g.addColorStop(0, '#1f2c3a');
+          g.addColorStop(0.55, '#7c5338');
+          g.addColorStop(1, '#d99b52');
+        } else if (preset === 'charcoal') {
+          g.addColorStop(0, '#0c0c0e');
+          g.addColorStop(0.6, '#1f2026');
+          g.addColorStop(1, '#34363e');
+        } else if (preset === 'amber') {
+          g.addColorStop(0, '#2f1608');
+          g.addColorStop(0.5, '#7a3e13');
+          g.addColorStop(1, '#d98a2b');
+        } else {
+          g.addColorStop(0, '#efe6d8');
+          g.addColorStop(1, '#c8b69d');
+        }
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle warm bokeh glow
+        const rad = ctx.createRadialGradient(w * 0.76, h * 0.38, 30, w * 0.76, h * 0.38, 460);
+        rad.addColorStop(0, preset === 'cream' ? 'rgba(139, 90, 43, 0.16)' : 'rgba(255, 204, 130, 0.24)');
+        rad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle coffee cup silhouette on opposite side if no photo uploaded
+        if (preset !== 'cream' && ($('thumbAlign').value === 'left' || $('thumbAlign').value === 'bottom')) {
+          ctx.save();
+          ctx.globalAlpha = 0.14;
+          ctx.strokeStyle = '#ffd59a';
+          ctx.lineWidth = 10;
+          // Steam curves
+          for (let i = 0; i < 3; i++) {
+            const sx = 935 + i * 48;
+            ctx.beginPath();
+            ctx.moveTo(sx, 270);
+            ctx.bezierCurveTo(sx - 22, 220, sx + 22, 180, sx - 5, 130);
+            ctx.stroke();
+          }
+          // Mug body
+          ctx.fillStyle = '#ffd59a';
+          roundRect(ctx, 875, 310, 215, 210, 26);
+          ctx.fill();
+          // Handle
+          ctx.beginPath();
+          ctx.arc(1090, 415, 52, -Math.PI / 2, Math.PI / 2);
+          ctx.lineWidth = 22;
+          ctx.stroke();
+          // Saucer
+          ctx.beginPath();
+          ctx.ellipse(982, 540, 155, 22, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      function getStylePalette(key) {
+        switch (key) {
+          case 'yellowWhite': return { c1: '#ffd60a', c2: '#ffffff', pill: '#e63946', pillTxt: '#ffffff', stroke: '#000000' };
+          case 'whiteRed': return { c1: '#ffffff', c2: '#ff4d4f', pill: '#e02424', pillTxt: '#ffffff', stroke: '#000000' };
+          case 'creamEspresso': return { c1: '#fff4e0', c2: '#ffd180', pill: '#5c3a21', pillTxt: '#fff4e0', stroke: '#1c120c' };
+          case 'pureWhite': return { c1: '#ffffff', c2: '#f1f5f9', pill: '#111111', pillTxt: '#ffffff', stroke: '#000000' };
+          default: return { c1: '#ffffff', c2: '#ffd60a', pill: '#ffd60a', pillTxt: '#111111', stroke: '#000000' };
+        }
+      }
+
+      function drawThumb(includeGuides = true) {
+        const w = 1280, h = 720;
+        ctx.save();
+        ctx.clearRect(0, 0, w, h);
+
+        // Background
+        if (uploadedImg) {
+          ctx.fillStyle = '#0f0f0f';
+          ctx.fillRect(0, 0, w, h);
+          const zoom = Number($('thumbZoom').value) / 100;
+          const panX = Number($('thumbPanX').value) * 6;
+          const panY = Number($('thumbPanY').value) * 4;
+          const contrast = Number($('thumbContrast').value);
+          const scale = Math.max(w / uploadedImg.width, h / uploadedImg.height) * zoom;
+          const dw = uploadedImg.width * scale;
+          const dh = uploadedImg.height * scale;
+          ctx.save();
+          ctx.filter = `contrast(${contrast}%) saturate(108%)`;
+          if ($('thumbFlip').checked) {
+            ctx.translate(w, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(uploadedImg, (w - dw) / 2 - panX, (h - dh) / 2 + panY, dw, dh);
+          } else {
+            ctx.drawImage(uploadedImg, (w - dw) / 2 + panX, (h - dh) / 2 + panY, dw, dh);
+          }
+          ctx.restore();
+        } else {
+          drawBackdrop(state.bgPreset);
+        }
+
+        // Warm tint
+        const warmth = Number($('thumbWarmth').value) / 100;
+        if (warmth > 0) {
+          ctx.fillStyle = `rgba(196, 122, 44, ${warmth})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Directional shade for crisp text legibility
+        const shade = Number($('thumbShade').value) / 100;
+        const align = $('thumbAlign').value;
+        if (shade > 0) {
+          if (align === 'left') {
+            const sg = ctx.createLinearGradient(0, 0, w * 0.72, 0);
+            sg.addColorStop(0, `rgba(0,0,0,${Math.min(0.92, shade + 0.35)})`);
+            sg.addColorStop(0.65, `rgba(0,0,0,${shade * 0.65})`);
+            sg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = sg;
+          } else if (align === 'right') {
+            const sg = ctx.createLinearGradient(w, 0, w * 0.28, 0);
+            sg.addColorStop(0, `rgba(0,0,0,${Math.min(0.92, shade + 0.35)})`);
+            sg.addColorStop(0.65, `rgba(0,0,0,${shade * 0.65})`);
+            sg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = sg;
+          } else if (align === 'bottom') {
+            const sg = ctx.createLinearGradient(0, h, 0, h * 0.22);
+            sg.addColorStop(0, `rgba(0,0,0,${Math.min(0.92, shade + 0.38)})`);
+            sg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = sg;
+          } else {
+            ctx.fillStyle = `rgba(0,0,0,${shade * 0.85})`;
+          }
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Subtle vignette frame
+        const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.38)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, w, h);
+
+        // Optional arrow callout
+        if ($('thumbArrow').checked) {
+          ctx.save();
+          ctx.strokeStyle = '#ff3b30';
+          ctx.fillStyle = '#ff3b30';
+          ctx.lineWidth = 18;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.shadowColor = 'rgba(0,0,0,0.6)';
+          ctx.shadowBlur = 18;
+          const ax = align === 'right' ? 420 : 810;
+          const tx = align === 'right' ? 270 : 960;
+          ctx.beginPath();
+          ctx.moveTo(ax, 250);
+          ctx.quadraticCurveTo((ax + tx) / 2, 180, tx, 275);
+          ctx.stroke();
+          // Arrowhead
+          ctx.beginPath();
+          ctx.moveTo(tx, 275);
+          ctx.lineTo(tx + (align === 'right' ? 35 : -35), 220);
+          ctx.lineTo(tx + (align === 'right' ? 50 : -50), 275);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Badge
+        const badge = $('thumbBadge').value.trim().toUpperCase();
+        if (badge) {
+          ctx.save();
+          ctx.font = '900 34px "Arial Black", Impact, system-ui, sans-serif';
+          const bw = ctx.measureText(badge).width + 44;
+          const bx = align === 'right' ? w - bw - 56 : 56;
+          const by = 48;
+          ctx.fillStyle = '#e02424';
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 14;
+          roundRect(ctx, bx, by, bw, 58, 12);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#ffffff';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'left';
+          ctx.fillText(badge, bx + 22, by + 31);
+          ctx.restore();
+        }
+
+        // Main Text
+        const l1 = $('thumbText1').value.trim().toUpperCase();
+        const l2 = $('thumbText2').value.trim().toUpperCase();
+        const fs = Number($('thumbFontSize').value);
+        const pal = getStylePalette($('thumbStyle').value);
+        const usePill = $('thumbPill').checked;
+
+        ctx.save();
+        ctx.font = `900 ${fs}px Impact, "Arial Black", system-ui, sans-serif`;
+        ctx.textBaseline = 'alphabetic';
+        ctx.lineJoin = 'round';
+
+        let tx = 64;
+        let ta = 'left';
+        let y1 = 360;
+        let y2 = y1 + fs * 1.06;
+
+        if (align === 'right') { tx = w - 64; ta = 'right'; y1 = 365; y2 = y1 + fs * 1.06; }
+        if (align === 'center') { tx = w / 2; ta = 'center'; y1 = 335; y2 = y1 + fs * 1.08; }
+        if (align === 'bottom') { tx = 64; ta = 'left'; y1 = 500; y2 = y1 + fs * 1.02; }
+
+        if (!l2) y1 += fs * 0.45;
+        ctx.textAlign = ta;
+
+        // Line 1
+        if (l1) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.75)';
+          ctx.shadowBlur = 22;
+          ctx.shadowOffsetY = 8;
+          ctx.strokeStyle = pal.stroke;
+          ctx.lineWidth = Math.max(12, fs * 0.14);
+          ctx.strokeText(l1, tx, y1);
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = pal.c1;
+          ctx.fillText(l1, tx, y1);
+          ctx.restore();
+        }
+
+        // Line 2
+        if (l2) {
+          ctx.save();
+          if (usePill) {
+            const tw = ctx.measureText(l2).width;
+            const px = ta === 'left' ? tx - 18 : ta === 'right' ? tx - tw - 18 : tx - tw / 2 - 22;
+            const ph = fs * 1.05;
+            const py = y2 - fs * 0.84;
+            ctx.fillStyle = pal.pill;
+            ctx.shadowColor = 'rgba(0,0,0,0.55)';
+            ctx.shadowBlur = 20;
+            roundRect(ctx, px, py, tw + 40, ph, 16);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = pal.pillTxt;
+            ctx.fillText(l2, tx, y2);
+          } else {
+            ctx.shadowColor = 'rgba(0,0,0,0.75)';
+            ctx.shadowBlur = 24;
+            ctx.shadowOffsetY = 8;
+            ctx.strokeStyle = pal.stroke;
+            ctx.lineWidth = Math.max(12, fs * 0.14);
+            ctx.strokeText(l2, tx, y2);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = pal.c2;
+            ctx.fillText(l2, tx, y2);
+          }
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Safe zone guide (only shown in editor, never exported)
+        if (includeGuides && $('thumbSafeZone').checked) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,0.65)';
+          roundRect(ctx, w - 166, h - 72, 136, 46, 8);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 2;
+          roundRect(ctx, w - 166, h - 72, 136, 46, 8);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 26px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText($('previewDuration').value || '11:42', w - 98, h - 48);
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function getCleanThumbDataURL() {
+        drawThumb(false);
+        const url = canvas.toDataURL('image/png');
+        drawThumb(true);
+        return url;
+      }
+
+      ['thumbText1', 'thumbText2', 'thumbBadge', 'thumbStyle', 'thumbAlign', 'thumbFontSize', 'thumbShade', 'thumbWarmth', 'thumbZoom', 'thumbPanX', 'thumbPanY', 'thumbContrast', 'thumbPill', 'thumbArrow', 'thumbFlip', 'thumbSafeZone'].forEach(id => {
+        $(id).addEventListener('input', () => {
+          if (id === 'thumbText1') $('inputThumbLine1').value = $('thumbText1').value;
+          if (id === 'thumbText2') $('inputThumbLine2').value = $('thumbText2').value;
+          drawThumb();
+        });
+        $(id).addEventListener('change', drawThumb);
+      });
+
+      document.querySelectorAll('.bg-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bgPreset = btn.dataset.bg;
+          uploadedImg = null;
+          saveState();
+          drawThumb();
+          toast('Backdrop applied!');
+        });
+      });
+
+      $('thumbUpload').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImg = img;
+            $('thumbZoom').value = 100;
+            $('thumbPanX').value = 0;
+            $('thumbPanY').value = 0;
+            drawThumb();
+            toast('Photo loaded onto canvas!');
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('btnClearPhoto').addEventListener('click', () => {
+        uploadedImg = null;
+        drawThumb();
+        toast('Photo cleared.');
+      });
+
+      $('btnExportThumb').addEventListener('click', () => {
+        const url = getCleanThumbDataURL();
+        const a = document.createElement('a');
+        const slug = ($('inputVideoTitle').value || 'coffee-break-thumbnail').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+        a.download = `${slug}.png`;
+        a.href = url;
+        a.click();
+        toast('Exported 1280×720 PNG!');
+      });
+
+      $('btnCopyImgPrompt').addEventListener('click', () => {
+        copyText($('aiBgPrompt').value.trim(), 'Image prompt copied!');
+      });
+
+      $('btnGenAiBg').addEventListener('click', () => {
+        const prompt = $('aiBgPrompt').value.trim();
+        if (!prompt) return;
+        const status = $('aiBgStatus');
+        status.classList.remove('hidden');
+        status.textContent = 'Requesting free AI background from Pollinations.ai...';
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          uploadedImg = img;
+          drawThumb();
+          status.textContent = 'Free AI background loaded! Adjust text & click Download PNG.';
+          toast('AI background ready!');
+        };
+        img.onerror = () => {
+          status.textContent = 'Could not load an AI image right now (rate limit or network issue). Wait a moment and try again, or click "Copy Prompt" to make one free in Gemini/Pollinations and upload it!';
+        };
+        img.src = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=1280&height=720&nologo=true&seed=${Date.now() % 9999}`;
+      });
+
+      $('btnPinAsA').addEventListener('click', () => {
+        state.pinA = { img: getCleanThumbDataURL(), title: $('inputVideoTitle').value.trim(), duration: $('previewDuration').value.trim() || '11:42' };
+        saveState();
+        toast('Pinned Variant A!');
+      });
+      $('btnPinAsB').addEventListener('click', () => {
+        state.pinB = { img: getCleanThumbDataURL(), title: $('inputVideoTitle').value.trim(), duration: $('previewDuration').value.trim() || '11:42' };
+        saveState();
+        toast('Pinned Variant B!');
+      });
+      $('btnGoPreview').addEventListener('click', () => switchTab('preview'));
+
+      // ============================================================
+      // TAB 4: YOUTUBE FEED PREVIEWER & A/B COMPARE
+      // ============================================================
+      let livePreviewImg = '';
+      function captureCurrentThumbToPreview() {
+        livePreviewImg = getCleanThumbDataURL();
+      }
+
+      const NEIGHBOR_VIDEOS = [
+        { title: "I'm 63. Becoming an Adult Orphan Changed Everything.", ch: 'Real Stories Daily', views: '18K views · 3 weeks ago', dur: '14:22', bg: 'linear-gradient(135deg,#243b55,#141e30)', tag: 'AGE 63' },
+        { title: 'I Retired At 64 To Slow Down, But I\'m Busier Than Ever', ch: 'Front Porch Talks', views: '9.4K views · 5 weeks ago', dur: '10:08', bg: 'linear-gradient(135deg,#3e5151,#decba4)', tag: 'SLOW DOWN' },
+        { title: 'Five Things I Stopped Buying After Turning 55', ch: 'Plain Living', views: '42K views · 2 months ago', dur: '12:51', bg: 'linear-gradient(135deg,#42275a,#734b6d)', tag: 'SAVED $$' }
+      ];
+
+      function videoCardHTML({ img, title, ch, views, dur, highlight, bg, tag }, horizontal = false) {
+        const thumbContent = img
+          ? `<img src="${img}" alt="Thumbnail preview" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full flex items-center justify-center font-black text-white text-lg tracking-wide" style="background:${bg}; text-shadow:0 2px 10px rgba(0,0,0,.6);">${escapeHtml(tag)}</div>`;
+        if (horizontal) {
+          return `
+            <div class="flex flex-col sm:flex-row gap-3 p-2 rounded-lg ${highlight ? 'ring-2 ring-[var(--primary)]' : ''}">
+              <div class="relative w-full sm:w-80 aspect-video rounded-xl overflow-hidden shrink-0 yt-surface">
+                ${thumbContent}
+                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded text-xs font-bold text-white" style="background:rgba(0,0,0,.82);">${escapeHtml(dur)}</span>
+              </div>
+              <div class="min-w-0 py-0.5">
+                <div class="text-base font-semibold leading-snug yt-clamp-2">${escapeHtml(title)}</div>
+                <div class="text-xs yt-muted mt-1">${escapeHtml(views)}</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <div class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background:${highlight ? '#8d5524' : '#555'};">${highlight ? 'B' : escapeHtml(ch[0])}</div>
+                  <span class="text-xs yt-muted">${escapeHtml(ch)}</span>
+                </div>
+                <div class="text-xs yt-muted mt-2 hidden sm:block">Pull up a chair and grab a cup of coffee—today we're talking honestly about real life, hard lessons, and what actually matters.</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="rounded-xl ${highlight ? 'ring-2 ring-[var(--primary)] p-1.5' : ''}">
+            <div class="relative aspect-video rounded-xl overflow-hidden yt-surface">
+              ${thumbContent}
+              <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded text-xs font-bold text-white" style="background:rgba(0,0,0,.82);">${escapeHtml(dur)}</span>
+            </div>
+            <div class="flex gap-2.5 mt-2.5">
+              <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center text-xs font-bold text-white" style="background:${highlight ? '#8d5524' : '#555'};">${highlight ? 'CB' : escapeHtml(ch[0])}</div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold leading-snug yt-clamp-2">${escapeHtml(title)}</div>
+                <div class="text-xs yt-muted mt-0.5">${escapeHtml(ch)}</div>
+                <div class="text-xs yt-muted">${escapeHtml(views)}</div>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      function renderPreview() {
+        const box = $('ytPreviewBox');
+        box.classList.toggle('yt-dark', state.ytDark);
+        box.classList.toggle('yt-light', !state.ytDark);
+        $('btnYtThemeToggle').textContent = state.ytDark ? 'YouTube: Dark' : 'YouTube: Light';
+
+        const yours = {
+          img: livePreviewImg || getCleanThumbDataURL(),
+          title: $('inputVideoTitle').value.trim() || "I'm 58 and That Free Dog Wasn't So Free After All",
+          ch: 'The Coffee Break with Bryan',
+          views: '642 views · 1 day ago',
+          dur: $('previewDuration').value.trim() || '11:42',
+          highlight: true
+        };
+
+        if (state.pview === 'home') {
+          box.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${videoCardHTML(yours)}
+            ${NEIGHBOR_VIDEOS.map(v => videoCardHTML(v)).join('')}
+          </div>`;
+        } else if (state.pview === 'search') {
+          box.innerHTML = `<div class="space-y-3 max-w-4xl">
+            ${videoCardHTML(yours, true)}
+            ${NEIGHBOR_VIDEOS.slice(0, 2).map(v => videoCardHTML(v, true)).join('')}
+          </div>`;
+        } else if (state.pview === 'mobile') {
+          box.innerHTML = `<div class="max-w-sm mx-auto space-y-5 border yt-line rounded-2xl p-3">
+            ${videoCardHTML(yours)}
+            ${videoCardHTML(NEIGHBOR_VIDEOS[0])}
+          </div>`;
+        } else {
+          const a = state.pinA || { img: yours.img, title: yours.title, duration: yours.dur };
+          const b = state.pinB || { img: yours.img, title: yours.title + ' (Pin B in Thumbnail Maker!)', duration: yours.dur };
+          box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wide yt-muted">Variant A ${state.pinA ? '(Pinned)' : '(Current)'}</div>
+              ${videoCardHTML({ img: a.img, title: a.title, ch: yours.ch, views: yours.views, dur: a.duration, highlight: true })}
+            </div>
+            <div class="space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wide yt-muted">Variant B ${state.pinB ? '(Pinned)' : '(Not pinned yet)'}</div>
+              ${videoCardHTML({ img: b.img, title: b.title, ch: yours.ch, views: yours.views, dur: b.duration, highlight: Boolean(state.pinB) })}
+            </div>
+          </div>`;
+        }
+      }
+
+      document.querySelectorAll('.pview-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.pview = btn.dataset.pview;
+          document.querySelectorAll('.pview-btn').forEach(b => {
+            const act = b.dataset.pview === state.pview;
+            b.classList.toggle('tab-active', act);
+            b.classList.toggle('bg-[var(--content)]', !act);
+          });
+          renderPreview();
+        });
+      });
+
+      $('btnYtThemeToggle').addEventListener('click', () => {
+        state.ytDark = !state.ytDark;
+        saveState();
+        renderPreview();
+      });
+      $('previewDuration').addEventListener('input', () => { drawThumb(); renderPreview(); });
+
+      // ============================================================
+      // TAB 5: SEO, DESCRIPTION & CHECKLIST
+      // ============================================================
+      function rebuildSeo() {
+        const title = $('inputVideoTitle').value.trim();
+        const topic = $('storyTopic').value.trim();
+        const q = $('seoQuestion').value.trim();
+
+        $('seoDesc').value = `${title} — grab a cup of coffee and pull up a chair.
+
+${topic ? `In today's video: ${topic}.` : 'Today we\'re talking through a real-life story and the honest lesson that came out of it.'}
+
+${q}
+
+Chapters:
+0:00 Grab a Coffee
+0:30 How It Started
+2:15 Where It Went Sideways
+4:45 The Real Lesson
+7:15 Your Turn in the Comments
+
+—
+Welcome to The Coffee Break with Bryan (@TheCoffeeBreakwithBryan)! Real-life stories, everyday lessons, shop talks, and honest conversations over a hot cup of coffee.
+
+#TheCoffeeBreakWithBryan #RealLifeStories #LifeLessons #EverydayWisdom`;
+
+        const baseTags = [
+          'the coffee break with bryan',
+          'real life stories',
+          'everyday life lessons',
+          'coffee talk',
+          'honest life stories',
+          'life after 50',
+          'life at 58',
+          'shop talk',
+          'storytime',
+          'blue collar wisdom'
+        ];
+        const kwWords = topic.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3 && !STOP_WORDS.has(w)).slice(0, 4);
+        const combined = [...new Set([...baseTags, ...kwWords.map(w => `${w} story`), ...kwWords])].join(', ');
+        $('seoTags').value = combined.slice(0, 495);
+        updateTagCount();
+      }
+
+      function updateTagCount() {
+        const len = $('seoTags').value.length;
+        $('tagCharCount').textContent = `${len} / 500`;
+        $('tagCharCount').style.color = len > 500 ? 'var(--error)' : 'var(--muted-foreground)';
+      }
+
+      $('seoTags').addEventListener('input', updateTagCount);
+      $('btnRebuildSeo').addEventListener('click', () => { rebuildSeo(); toast('Description & tags refreshed!'); });
+      $('btnCopyDesc').addEventListener('click', () => copyText($('seoDesc').value, 'Description copied!'));
+      $('btnCopyTags').addEventListener('click', () => copyText($('seoTags').value, 'Tags copied!'));
+      $('btnCopyPinned').addEventListener('click', () => copyText($('seoPinned').value, 'Pinned comment copied!'));
+
+      const UPLOAD_STEPS = [
+        'Hook in the first 15 seconds (no long "hey guys" intro)',
+        'Thumbnail text has 2–4 bold words and does NOT repeat the title',
+        'Checked thumbnail on Mobile Dark & Light mode in Feed Preview',
+        'Description first 2 lines hook the viewer before "...more"',
+        'Chapters start at 0:00 with at least 3 timestamps',
+        'End screen links to 1 related Coffee Break story',
+        'Added video to the right playlist',
+        'Pinned a friendly question comment right after publishing',
+        'Set "Not made for kids" and checked captions'
+      ];
+
+      function renderChecklist() {
+        const box = $('uploadChecklist');
+        let done = 0;
+        box.innerHTML = UPLOAD_STEPS.map((step, i) => {
+          const checked = Boolean(state.checklist[i]);
+          if (checked) done++;
+          return `
+            <label class="flex items-start gap-2.5 p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+              <input type="checkbox" class="chk-step mt-0.5" data-idx="${i}" ${checked ? 'checked' : ''} />
+              <span class="${checked ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(step)}</span>
+            </label>`;
+        }).join('');
+        $('checkProgress').textContent = `${done} / ${UPLOAD_STEPS.length}`;
+        box.querySelectorAll('.chk-step').forEach(cb => cb.addEventListener('change', () => {
+          state.checklist[cb.dataset.idx] = cb.checked;
+          saveState();
+          renderChecklist();
+        }));
+      }
+
+      $('btnResetChecklist').addEventListener('click', () => {
+        state.checklist = {};
+        saveState();
+        renderChecklist();
+        toast('Checklist reset!');
+      });
+
+      // ============================================================
+      // TAB 6: RESEARCH & TOPIC BANK
+      // ============================================================
+      function analyzeCompetitors() {
+        const lines = $('competitorInput').value.split('\n').map(s => s.trim()).filter(Boolean);
+        if (!lines.length) return;
+        const avgLen = Math.round(lines.reduce((a, s) => a + s.length, 0) / lines.length);
+        const withNum = lines.filter(s => /\d/.test(s)).length;
+        const firstP = lines.filter(s => /\b(i|i'm|my|me)\b/i.test(s)).length;
+        const freq = {};
+        lines.forEach(s => {
+          s.toLowerCase().replace(/[^a-z0-9'\s]/g, '').split(/\s+/).forEach(w => {
+            if (w.length > 3 && !STOP_WORDS.has(w)) freq[w] = (freq[w] || 0) + 1;
+          });
+        });
+        const top = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+        $('competitorReport').innerHTML = `
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-base font-bold font-mono">${avgLen}</div>
+              <div class="text-[var(--muted-foreground)]">Avg Chars</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-base font-bold font-mono">${Math.round(firstP / lines.length * 100)}%</div>
+              <div class="text-[var(--muted-foreground)]">First-Person</div>
+            </div>
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <div class="text-base font-bold font-mono">${Math.round(withNum / lines.length * 100)}%</div>
+              <div class="text-[var(--muted-foreground)]">Use Numbers/Age</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[var(--muted-foreground)]">Top words:</span>
+            ${top.map(([w, c]) => `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(w)} (${c})</span>`).join('')}
+          </div>`;
+      }
+
+      $('btnAnalyzeCompetitors').addEventListener('click', analyzeCompetitors);
+
+      $('btnYtLiveSearch').addEventListener('click', async () => {
+        if (!apiCfg.ytKey) {
+          toast('Add a free YouTube Data API v3 key in Free AI Setup first!');
+          $('settingsModal').classList.remove('hidden');
+          return;
+        }
+        const q = $('titleKeyword').value.trim() || 'life lessons after 50 story';
+        const card = $('ytApiResultsCard');
+        const out = $('ytApiResults');
+        card.classList.remove('hidden');
+        out.textContent = 'Searching YouTube Data API v3...';
+        try {
+          const sRes = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=8&order=viewCount&q=${encodeURIComponent(q)}&key=${encodeURIComponent(apiCfg.ytKey)}`);
+          if (!sRes.ok) throw new Error(`HTTP ${sRes.status}`);
+          const sData = await sRes.json();
+          const ids = (sData.items || []).map(i => i.id?.videoId).filter(Boolean).join(',');
+          const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(ids)}&key=${encodeURIComponent(apiCfg.ytKey)}`);
+          const vData = await vRes.json();
+          const items = vData.items || [];
+          $('ytApiMeta').textContent = `Query: "${q}" (${items.length} videos)`;
+          out.innerHTML = items.map(v => `
+            <div class="p-2 rounded-lg border border-[var(--border)] bg-[var(--content)] flex justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-medium truncate">${escapeHtml(v.snippet?.title)}</div>
+                <div class="text-[var(--muted-foreground)]">${escapeHtml(v.snippet?.channelTitle)}</div>
+              </div>
+              <div class="font-mono shrink-0 text-right">${Number(v.statistics?.viewCount || 0).toLocaleString()} views</div>
+            </div>`).join('');
+          toast('Live YouTube data loaded!');
+        } catch (err) {
+          out.innerHTML = `<div style="color:var(--error);">Failed: ${escapeHtml(err.message)}. (Double-check your YouTube Data API v3 key and daily quota in Google Cloud Console.)</div>`;
+        }
+      });
+
+      const TOPIC_BANK = [
+        { cat: 'Money & Work', title: "What 15 Years of Good Pay Taught Me About Going Broke", thumb1: 'HARD', thumb2: 'MATH', story: 'Looking back at years of steady paychecks and the habits I wish I started 20 years ago.' },
+        { cat: 'Life at 58', title: "Things I Stopped Caring About Once I Hit 58", thumb1: 'PEACE', thumb2: 'OF MIND', story: 'The noise, opinions, and purchases that used to bother me—and why letting them go changed everything.' },
+        { cat: 'Shop Story', title: "I Tried Saving $50 in the Garage and It Cost Me $300", thumb1: 'MY', thumb2: 'BAD.', story: 'A classic Saturday morning shortcut in the shop that turned into an all-day lesson.' },
+        { cat: 'Family & Grit', title: "My Dad Was Right About One Thing I Ignored for 30 Years", thumb1: 'HE KNEW', thumb2: 'IT.', story: 'That piece of plainspoken advice that sounded old-fashioned at 25 and brilliant at 58.' },
+        { cat: 'Everyday Joy', title: "Why a Quiet Cup of Coffee Beats Almost Anything Money Buys", thumb1: 'STILL', thumb2: 'RICH.', story: 'Redefining what a "good life" actually looks like on an ordinary Tuesday morning.' },
+        { cat: 'Community', title: "One Comment From a Stranger Changed How I Make These Videos", thumb1: 'THANK', thumb2: 'YOU.', story: 'Reading back a comment that reminded me why showing up honestly matters.' }
+      ];
+
+      function renderTopicBank() {
+        $('topicBank').innerHTML = TOPIC_BANK.map((t, i) => `
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${escapeHtml(t.cat)}</span>
+                <span class="text-xs text-[var(--muted-foreground)] font-bold uppercase">${escapeHtml(t.thumb1)} ${escapeHtml(t.thumb2)}</span>
+              </div>
+              <div class="text-xs font-bold">${escapeHtml(t.title)}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${escapeHtml(t.story)}</div>
+            </div>
+            <button type="button" class="use-topic shrink-0 text-xs px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer" data-idx="${i}">Use</button>
+          </div>
+        `).join('');
+        $('topicBank').querySelectorAll('.use-topic').forEach(b => b.addEventListener('click', () => {
+          const t = TOPIC_BANK[Number(b.dataset.idx)];
+          $('storyTopic').value = t.story;
+          $('inputVideoTitle').value = t.title;
+          $('inputThumbLine1').value = t.thumb1;
+          $('inputThumbLine2').value = t.thumb2;
+          $('thumbText1').value = t.thumb1;
+          $('thumbText2').value = t.thumb2;
+          $('storyOutput').value = buildOfflineBeatSheet();
+          scorePairing();
+          drawThumb();
+          rebuildSeo();
+          switchTab('story');
+          toast('Loaded topic across all tabs!');
+        }));
+      }
+
+      // App Light/Dark Theme Toggle
+      const THEME_KEY = 'coffeebreak_theme_v1';
+      function applyAppTheme(mode) {
+        const isLight = mode === 'light';
+        if (isLight) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isLight ? '#f6f1eb' : '#14100d');
+        const btn = $('btnAppTheme');
+        if (btn) btn.textContent = isLight ? '☾ Dark' : '☀ Light';
+        try { localStorage.setItem(THEME_KEY, mode); } catch {}
+      }
+      const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch { return 'dark'; } })();
+      applyAppTheme(savedTheme);
+      $('btnAppTheme').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyAppTheme(cur === 'light' ? 'dark' : 'light');
+      });
+
+      // Initialize
+      updateAiBadge();
+      $('storyOutput').value = buildOfflineBeatSheet();
+      renderDrafts();
+      scorePairing();
+      generateTitleIdeas();
+      renderFavs();
+      drawThumb();
+      rebuildSeo();
+      renderChecklist();
+      analyzeCompetitors();
+      renderTopicBank();
+    })();
+  </script>
+</body>
+</html>
