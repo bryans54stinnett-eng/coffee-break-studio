@@ -164,102 +164,104 @@
     <!-- TAB 1: 10-MINUTE CASUAL READ-THROUGH SCRIPT                  -->
     <!-- ============================================================ -->
     <section id="tab-story" class="tab-panel fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
-      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
-        <div>
-          <h2 class="text-sm font-bold">Write a Casual ~10-Minute Script</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Plain, everyday paragraphs to read over before sitting down in the garage, truck, or office. No bullet points, no stiff teleprompter fluff.</p>
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">Step 1 · Type Your Topic</div>
+          <h2 class="text-base font-bold">What do you want to talk about?</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Type a sentence below and hit the big button. You'll get a full ~10-minute story in plain paragraphs—no bullet points.</p>
         </div>
 
-        <div class="space-y-1.5">
-          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">What's on your mind for this video?</label>
-          <textarea id="storyTopic" rows="3" placeholder="e.g., Sitting in the truck thinking about how I always assumed another paycheck was coming..."
-            class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">That "free" dog ended up costing more than my truck—and I still wouldn't trade him for anything</textarea>
-        </div>
+        <textarea id="storyTopic" rows="4" placeholder="Example: That free dog ended up costing me a fortune, but I wouldn't trade him"
+          class="w-full text-sm sm:text-base rounded-lg border border-[var(--border)] bg-[var(--content)] px-3.5 py-2.5 text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">That "free" dog ended up costing more than my truck—and I still wouldn't trade him for anything</textarea>
 
-        <div class="flex flex-wrap gap-1.5">
-          <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Sparks:</span>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="That &quot;free&quot; dog ended up costing more than my truck—and I still wouldn't trade him for anything">Free Dog</button>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Just been thinking about money at 58 vs. what I thought mattered when I was 25">Money at 58</button>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Sitting here realizing I always thought I'd have another paycheck waiting">Paychecks</button>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Bought something cheap for the garage and ended up paying twice to fix it">Garage Lesson</button>
-          <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Just checking in with what's been on my mind all week over coffee">Week Check-In</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3">
           <div class="space-y-1">
-            <label for="storyLocation" class="text-xs font-medium text-[var(--muted-foreground)]">Where are you filming?</label>
-            <select id="storyLocation" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+            <label for="storyLocation" class="text-xs font-medium text-[var(--muted-foreground)]">Where you're sitting</label>
+            <select id="storyLocation" class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
               <option value="garage">In the Garage</option>
               <option value="truck">In the Truck</option>
               <option value="office">In My Office</option>
             </select>
           </div>
           <div class="space-y-1">
-            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">Target length</label>
-            <select id="storyFormat" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
-              <option value="10" selected>~10 Minutes (~1,400 words)</option>
-              <option value="12">~12 Minutes (~1,650 words)</option>
-              <option value="5">~5 Minutes (~700 words)</option>
+            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">How long</label>
+            <select id="storyFormat" class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+              <option value="10" selected>~10 Minutes</option>
+              <option value="12">~12 Minutes</option>
+              <option value="5">~5 Minutes</option>
             </select>
           </div>
         </div>
 
-        <div class="space-y-1">
-          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">Specific point or takeaway to weave in (optional)</label>
-          <input id="storyLesson" type="text" placeholder="e.g., Nothing free stays free, but the good ones are worth it"
-            value="Nothing 'free' stays free—but the good ones are worth every penny"
-            class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)]" />
-        </div>
+        <button id="btnBuildBeatSheet" type="button"
+          class="w-full text-sm sm:text-base font-bold px-4 py-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:scale-[0.99] transition cursor-pointer shadow-sm">
+          Write My 10-Minute Story →
+        </button>
 
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button id="btnBuildBeatSheet" type="button"
-            class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
-            Build ~10-Min Draft (Instant · Free)
-          </button>
-          <button id="btnAiWriteScript" type="button"
-            class="text-xs font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
-            Write Fresh Script (Free AI)
-          </button>
-          <button id="btnCopyScriptPrompt" type="button"
-            class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
-            Copy Prompt for ChatGPT/Gemini
-          </button>
-        </div>
-
-        <!-- Saved drafts -->
-        <div class="border-t border-[var(--card-border)] pt-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Saved Thoughts &amp; Drafts</span>
-            <span id="draftCount" class="text-xs text-[var(--muted-foreground)]">0 saved</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <span id="storyModeHint">Offline draft ready (no key needed)</span>
+          <div class="flex items-center gap-3">
+            <button id="btnCopyScriptPrompt" type="button" class="text-[var(--link)] hover:underline cursor-pointer">Copy AI prompt</button>
+            <button id="btnQuickAiSetup" type="button" class="text-[var(--link)] hover:underline cursor-pointer">Add free AI key</button>
           </div>
-          <div id="draftList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
         </div>
+
+        <details class="border-t border-[var(--card-border)] pt-3 space-y-3">
+          <summary class="text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer select-none">
+            More options (example ideas, takeaway &amp; saved drafts)
+          </summary>
+          <div class="space-y-3 pt-2">
+            <div class="space-y-1">
+              <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">Specific point to include (optional)</label>
+              <input id="storyLesson" type="text" placeholder="e.g., Nothing free stays free, but the good ones are worth it"
+                value="Nothing 'free' stays free—but the good ones are worth every penny"
+                class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)]" />
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Try:</span>
+              <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+                data-spark="That &quot;free&quot; dog ended up costing more than my truck—and I still wouldn't trade him for anything">Free Dog</button>
+              <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+                data-spark="Just been thinking about money at 58 vs. what I thought mattered when I was 25">Money at 58</button>
+              <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+                data-spark="Sitting here realizing I always thought I'd have another paycheck waiting">Paychecks</button>
+              <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+                data-spark="Bought something cheap for the garage and ended up paying twice to fix it">Garage Lesson</button>
+              <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
+                data-spark="Just checking in with what's been on my mind all week over coffee">Week Check-In</button>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">Saved Drafts</span>
+                <span id="draftCount" class="text-xs text-[var(--muted-foreground)]">0 saved</span>
+              </div>
+              <div id="draftList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+            </div>
+          </div>
+        </details>
       </div>
 
-      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
+      <div id="storyResultCard" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-sm font-bold">Full Read-Through Script</h2>
+            <div class="text-xs font-bold uppercase tracking-wide text-[var(--primary)]">Step 2 · Read It Over</div>
+            <div class="flex flex-wrap items-center gap-2 mt-0.5">
+              <h2 class="text-base font-bold">Your Full Story Script</h2>
               <span id="storyWordStats" class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">0 words · ~0 min</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)]">Written like normal conversation so you can read it over once, edit any line to sound like you, and just talk.</p>
           </div>
           <div class="flex gap-2">
-            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy Script</button>
-            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Next: Titles →</button>
+            <button id="btnCopyStory" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy Story</button>
+            <button id="btnSendStoryToTitles" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Next: Titles →</button>
           </div>
         </div>
         <textarea id="storyOutput" rows="24"
           class="w-full flex-1 min-h-[460px] text-sm sm:text-base leading-7 rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          placeholder="Your full casual ~10-minute script appears here as normal spoken paragraphs—no bullet points."></textarea>
+          placeholder="Press 'Write My 10-Minute Story →' and your full casual story will appear right here as normal paragraphs—no bullet points."></textarea>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Tip: Don't memorize it word for word—just read it over with your coffee so the flow sits in your head, tweak anything that doesn't sound like you, and hit record.
+          No bullet points, no teleprompter cues. Just read it over once with coffee, change any line that doesn't sound like you, and hit record.
         </p>
       </div>
     </section>
@@ -822,6 +824,7 @@ I Always Thought I'd Have Another Paycheck</textarea>
           dot.style.background = 'var(--muted-foreground)';
           label.textContent = 'Free AI Setup (Offline Ready)';
         }
+        if (typeof updateStoryBtnLabel === 'function') updateStoryBtnLabel();
       }
 
       function syncSettingsForm() {
@@ -999,12 +1002,54 @@ STRICT FORMAT RULES:
         return paras.join('\n\n');
       }
 
+      function updateStoryBtnLabel() {
+        const mins = $('storyFormat').value || '10';
+        const btn = $('btnBuildBeatSheet');
+        if (btn) btn.textContent = `Write My ${mins}-Minute Story →`;
+        const hint = $('storyModeHint');
+        if (hint) {
+          hint.textContent = (apiCfg.provider !== 'none' && apiCfg.apiKey)
+            ? 'Free AI connected — writes a fresh custom story'
+            : 'Instant offline draft ready (no key needed)';
+        }
+      }
+
+      function scrollToStoryIfNarrow() {
+        if (window.innerWidth < 1024) {
+          $('storyResultCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
       $('storyOutput').addEventListener('input', updateStoryWordStats);
 
-      $('btnBuildBeatSheet').addEventListener('click', () => {
+      $('btnBuildBeatSheet').addEventListener('click', async () => {
+        const btn = $('btnBuildBeatSheet');
+        const mins = $('storyFormat').value || '10';
+        if (apiCfg.provider !== 'none' && apiCfg.apiKey) {
+          btn.disabled = true;
+          btn.textContent = 'Writing your story...';
+          $('storyOutput').value = `Writing your custom ~${mins}-minute casual story...`;
+          updateStoryWordStats();
+          scrollToStoryIfNarrow();
+          try {
+            const text = await callFreeLLM(buildStoryPrompt());
+            $('storyOutput').value = (text || '').trim() || buildOfflineBeatSheet();
+            updateStoryWordStats();
+            toast(`Your ~${mins}-minute story is ready!`);
+          } catch (err) {
+            $('storyOutput').value = buildOfflineBeatSheet();
+            updateStoryWordStats();
+            toast(`AI error (${err.message}) — loaded offline draft instead.`);
+          } finally {
+            btn.disabled = false;
+            updateStoryBtnLabel();
+          }
+          return;
+        }
         $('storyOutput').value = buildOfflineBeatSheet();
         updateStoryWordStats();
-        toast('Full draft ready to read over!');
+        scrollToStoryIfNarrow();
+        toast(`Your ~${mins}-minute story is ready below!`);
       });
 
       $('storyLocation').addEventListener('change', () => {
@@ -1014,35 +1059,21 @@ STRICT FORMAT RULES:
       });
 
       $('storyFormat').addEventListener('change', () => {
+        updateStoryBtnLabel();
         $('storyOutput').value = buildOfflineBeatSheet();
         updateStoryWordStats();
       });
 
       $('btnCopyScriptPrompt').addEventListener('click', () => {
-        copyText(buildStoryPrompt(), 'Prompt copied! Paste into Gemini/ChatGPT.');
+        copyText(buildStoryPrompt(), 'Prompt copied! Paste into Gemini or ChatGPT.');
       });
 
-      $('btnAiWriteScript').addEventListener('click', async () => {
-        const prompt = buildStoryPrompt();
-        if (apiCfg.provider === 'none' || !apiCfg.apiKey) {
-          copyText(prompt, 'No AI key set — full script prompt copied!');
-          return;
-        }
-        $('storyOutput').value = 'Writing your full ~10-minute casual read-through script...';
-        updateStoryWordStats();
-        try {
-          const text = await callFreeLLM(prompt);
-          $('storyOutput').value = text || buildOfflineBeatSheet();
-          updateStoryWordStats();
-          toast('Full script generated with free AI!');
-        } catch (err) {
-          $('storyOutput').value = buildOfflineBeatSheet();
-          updateStoryWordStats();
-          toast(`AI failed (${err.message}) — loaded offline draft.`);
-        }
+      $('btnQuickAiSetup').addEventListener('click', () => {
+        syncSettingsForm();
+        $('settingsModal').classList.remove('hidden');
       });
 
-      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Script copied!'));
+      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Story copied!'));
       $('btnSendStoryToTitles').addEventListener('click', () => {
         const topic = $('storyTopic').value.trim();
         if (topic) {
@@ -1058,8 +1089,9 @@ STRICT FORMAT RULES:
           $('storyTopic').value = btn.dataset.spark;
           $('storyOutput').value = buildOfflineBeatSheet();
           updateStoryWordStats();
+          scrollToStoryIfNarrow();
           if (typeof rebuildSeo === 'function') rebuildSeo();
-          toast('Loaded full draft!');
+          toast('Loaded story draft!');
         });
       });
 
