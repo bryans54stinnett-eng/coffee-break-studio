@@ -113,7 +113,7 @@
               <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">The Coffee Break with Bryan</h1>
               <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">100% Free Studio</span>
             </div>
-            <p class="text-xs text-[var(--muted-foreground)] truncate">@TheCoffeeBreakwithBryan · Real-life stories, shop talks &amp; everyday lessons</p>
+            <p class="text-xs text-[var(--muted-foreground)] truncate">@TheCoffeeBreakwithBryan · Casual ~10-min talks from the garage, truck, or office</p>
           </div>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
@@ -137,7 +137,7 @@
       <!-- Tabs -->
       <nav aria-label="Studio tools" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
         <button type="button" data-tab="story" class="tab-btn tab-active shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">
-          1. Story &amp; Script
+          1. Today's Thought
         </button>
         <button type="button" data-tab="titles" class="tab-btn shrink-0 whitespace-nowrap text-xs font-medium px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">
           2. Titles &amp; Hook Lab
@@ -161,58 +161,54 @@
     <div id="toast" class="hidden fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-lg text-xs font-medium shadow-lg bg-[var(--primary)] text-[var(--primary-foreground)]"></div>
 
     <!-- ============================================================ -->
-    <!-- TAB 1: STORY & SCRIPT BUILDER                                -->
+    <!-- TAB 1: TODAY'S THOUGHT (NO SCRIPT / NO TELEPROMPTER)         -->
     <!-- ============================================================ -->
     <section id="tab-story" class="tab-panel fade-in grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
         <div>
-          <h2 class="text-sm font-bold">Start With a Coffee-Break Idea</h2>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Rough memory, lesson, or moment from the shop. Works 100% offline or with a free AI key.</p>
+          <h2 class="text-sm font-bold">What's on Your Mind Today?</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">No scripts, no teleprompter. Jot a rough thought before hitting record—or ramble what you just talked about for ~10 minutes to get titles &amp; a description.</p>
         </div>
 
         <div class="space-y-1.5">
-          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">What's the story or topic?</label>
-          <textarea id="storyTopic" rows="3" placeholder="e.g., Bought a cheap truck thinking I beat the system, then spent twice as much fixing it in the driveway"
+          <label for="storyTopic" class="text-xs font-medium text-[var(--muted-foreground)]">Rough thought (or paste voice-note / what you talked about)</label>
+          <textarea id="storyTopic" rows="4" placeholder="Type it messy or hit the mic on your phone keyboard. e.g., Sitting in the truck thinking about how I always assumed another paycheck was coming..."
             class="w-full text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">That "free" dog ended up costing more than my truck—and I still wouldn't trade him for anything</textarea>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
-          <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Quick sparks:</span>
+          <span class="text-xs text-[var(--muted-foreground)] self-center mr-1">Sparks:</span>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="What I thought money was for at 25 vs. what actually makes me happy at 58">Money at 58</button>
+            data-spark="Just been thinking about money at 58 vs. what I thought mattered when I was 25">Money at 58</button>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="A tool I bought cheap that taught me an expensive lesson in the garage">Cheap Tool Lesson</button>
+            data-spark="Bought something cheap for the garage and ended up paying twice to fix it">Garage Lesson</button>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="The day I realized I couldn't count on another paycheck being there tomorrow">Last Paycheck</button>
+            data-spark="Sitting here realizing I always thought I'd have another paycheck waiting">Paychecks</button>
           <button type="button" class="spark-btn text-xs px-2 py-1 rounded-md border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer"
-            data-spark="Something my dad told me years ago that didn't make sense until this week">Dad's Advice</button>
+            data-spark="Just checking in with what's been on my mind all week over coffee">Week Check-In</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="space-y-1">
-            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">Format</label>
-            <select id="storyFormat" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
-              <option value="coffee">Coffee Talk / Life Lesson (8–12 min)</option>
-              <option value="shop">Short Shop Story (4–6 min)</option>
-              <option value="money">Money &amp; Work Reflection (10–15 min)</option>
-              <option value="reply">Replying to Viewers (6–10 min)</option>
-              <option value="short">YouTube Short (45–60 sec)</option>
+            <label for="storyLocation" class="text-xs font-medium text-[var(--muted-foreground)]">Where are you filming?</label>
+            <select id="storyLocation" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+              <option value="garage">In the Garage</option>
+              <option value="truck">In the Truck</option>
+              <option value="office">In My Office</option>
             </select>
           </div>
           <div class="space-y-1">
-            <label for="storyTone" class="text-xs font-medium text-[var(--muted-foreground)]">Tone</label>
-            <select id="storyTone" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
-              <option value="Honest & warm, like talking to a buddy in the garage">Honest &amp; Warm</option>
-              <option value="Light self-deprecating humor with a real takeaway">Dry Humor + Lesson</option>
-              <option value="Reflective, grateful, and grounded">Reflective &amp; Grateful</option>
-              <option value="Straight-talking and plainspoken, no sugarcoating">Straight-Talking</option>
+            <label for="storyFormat" class="text-xs font-medium text-[var(--muted-foreground)]">When are you using this?</label>
+            <select id="storyFormat" class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-2.5 py-2 text-[var(--foreground)]">
+              <option value="before">Before Recording (~10 min talk)</option>
+              <option value="after">Already Recorded (just need packaging)</option>
             </select>
           </div>
         </div>
 
         <div class="space-y-1">
-          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">Main takeaway (optional)</label>
-          <input id="storyLesson" type="text" placeholder="e.g., Sometimes the expensive things are what actually keep you going"
+          <label for="storyLesson" class="text-xs font-medium text-[var(--muted-foreground)]">One thing you don't want to forget to say (optional)</label>
+          <input id="storyLesson" type="text" placeholder="e.g., ask folks how they handle it too"
             value="Nothing 'free' stays free—but the good ones are worth every penny"
             class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-2 text-[var(--foreground)] placeholder-[var(--placeholder)]" />
         </div>
@@ -220,11 +216,11 @@
         <div class="flex flex-wrap gap-2 pt-1">
           <button id="btnBuildBeatSheet" type="button"
             class="text-xs font-medium px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
-            Build Story Beats (Instant · Free)
+            Make Sticky Note (Instant · Free)
           </button>
           <button id="btnAiWriteScript" type="button"
             class="text-xs font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">
-            Write Full Script (Free AI)
+            3 Bullets + Titles (Free AI)
           </button>
           <button id="btnCopyScriptPrompt" type="button"
             class="text-xs font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">
@@ -235,7 +231,7 @@
         <!-- Saved drafts -->
         <div class="border-t border-[var(--card-border)] pt-3 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Saved Ideas &amp; Drafts</span>
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Saved Thoughts &amp; Drafts</span>
             <span id="draftCount" class="text-xs text-[var(--muted-foreground)]">0 saved</span>
           </div>
           <div id="draftList" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
@@ -245,19 +241,19 @@
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">Conversational Story Guide</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Bullet beats so you sound like Bryan—never stiff or scripted.</p>
+            <h2 class="text-sm font-bold">Glance Card (Not a Script)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Prop your phone on the dash, desk, or workbench. Glance once and just talk like you always do.</p>
           </div>
           <div class="flex gap-2">
-            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy Text</button>
-            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Next: Titles →</button>
+            <button id="btnCopyStory" type="button" class="text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer">Copy</button>
+            <button id="btnSendStoryToTitles" type="button" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium hover:opacity-90 cursor-pointer">Skip Straight to Titles →</button>
           </div>
         </div>
-        <textarea id="storyOutput" rows="19"
-          class="w-full flex-1 min-h-[340px] text-xs sm:text-sm leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 text-[var(--foreground)] font-mono focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
-          placeholder="Click 'Build Story Beats' for an instant talking-point outline tailored to your channel, or 'Write Full Script' if you added a free AI key."></textarea>
+        <textarea id="storyOutput" rows="16"
+          class="w-full flex-1 min-h-[320px] text-sm sm:text-base leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-4 text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+          placeholder="Click 'Make Sticky Note' for 3 simple reminders you can glance at before talking off the cuff for ~10 minutes—or skip straight to Titles & Thumbnail if you already recorded!"></textarea>
         <p class="text-xs text-[var(--muted-foreground)]">
-          Tip: Your viewers connect most when you start mid-thought with coffee in hand, tell the plain truth, and ask them a question at the end they can answer from their own life.
+          Already recorded? You don't need this card at all—just type a one-sentence summary of what you talked about, hit <strong>Skip Straight to Titles →</strong>, and knock out your title, thumbnail, and description in two minutes.
         </p>
       </div>
     </section>
@@ -384,11 +380,11 @@
           </div>
           <div class="flex flex-wrap gap-1.5" id="bgPresets">
             <button type="button" data-bg="coffee" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Morning Coffee</button>
-            <button type="button" data-bg="garage" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Shop &amp; Garage</button>
-            <button type="button" data-bg="porch" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Sunrise Porch</button>
+            <button type="button" data-bg="garage" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Garage / Shop</button>
+            <button type="button" data-bg="truck" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Truck Cab</button>
+            <button type="button" data-bg="office" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Home Office</button>
             <button type="button" data-bg="charcoal" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Dark Dramatic</button>
-            <button type="button" data-bg="amber" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Amber Warmth</button>
-            <button type="button" data-bg="cream" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Vintage Paper</button>
+            <button type="button" data-bg="amber" class="bg-preset-btn text-xs px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] cursor-pointer">Warm Amber</button>
           </div>
           <div class="flex flex-wrap gap-2 pt-1.5 border-t border-[var(--card-border)]">
             <input id="aiBgPrompt" type="text" placeholder="Describe a free AI background image..."
@@ -523,17 +519,22 @@
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold">Description, Chapters &amp; Tags Builder</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Natural wording written for real people first, YouTube search second.</p>
+            <h2 class="text-sm font-bold">Simple Description &amp; Tags</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Short, natural, and sounds like you—no stiff YouTuber template unless you want it.</p>
           </div>
-          <button id="btnRebuildSeo" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
-            Auto-Fill From Story
-          </button>
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] cursor-pointer">
+              <input id="seoIncludeChapters" type="checkbox" /> Include chapters
+            </label>
+            <button id="btnRebuildSeo" type="button" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+              Auto-Fill
+            </button>
+          </div>
         </div>
 
         <div class="space-y-1">
-          <label for="seoQuestion" class="text-xs text-[var(--muted-foreground)]">Comment Question (drives conversations)</label>
-          <input id="seoQuestion" type="text" value="Have you ever taken something 'free' that ended up costing you a small fortune? Drop your story in the comments."
+          <label for="seoQuestion" class="text-xs text-[var(--muted-foreground)]">Casual question for the comments</label>
+          <input id="seoQuestion" type="text" value="What's been on your mind this week? Let me know in the comments."
             class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
         </div>
 
@@ -542,7 +543,7 @@
             <label for="seoDesc" class="font-medium text-[var(--muted-foreground)]">YouTube Description</label>
             <button type="button" id="btnCopyDesc" class="text-[var(--link)] hover:underline cursor-pointer">Copy Description</button>
           </div>
-          <textarea id="seoDesc" rows="12"
+          <textarea id="seoDesc" rows="11"
             class="w-full text-xs leading-relaxed rounded-lg border border-[var(--border)] bg-[var(--content)] p-3 text-[var(--foreground)] font-mono"></textarea>
         </div>
 
@@ -564,7 +565,7 @@
             <button type="button" id="btnCopyPinned" class="text-[var(--link)] hover:underline cursor-pointer">Copy Comment</button>
           </div>
           <input id="seoPinned" type="text"
-            value="Grab a cup of coffee and tell me yours—what's the most expensive 'free' thing you've ever owned? 👇"
+            value="Grab a cup of coffee and tell me what you think in the comments."
             class="w-full text-xs rounded-lg border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--foreground)]" />
         </div>
       </div>
@@ -572,10 +573,10 @@
       <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-bold">Pre-Upload Checklist</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Quick sanity check before hitting Publish.</p>
+            <h2 class="text-sm font-bold">Quick Upload Checklist</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Keep it simple before hitting Publish.</p>
           </div>
-          <span id="checkProgress" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">0 / 9</span>
+          <span id="checkProgress" class="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">0 / 6</span>
         </div>
         <div id="uploadChecklist" class="space-y-2 text-xs"></div>
         <button id="btnResetChecklist" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-80 cursor-pointer w-full">
@@ -703,7 +704,8 @@ I Always Thought I'd Have Another Paycheck</textarea>
           {
             id: 'demo-1',
             topic: 'That "free" dog ended up costing more than my truck—and I still wouldn\'t trade him for anything',
-            format: 'coffee',
+            location: 'garage',
+            format: 'before',
             title: "I'm 58 and That Free Dog Wasn't So Free After All",
             thumb1: 'NOT SO',
             thumb2: 'CHEAP.'
@@ -893,99 +895,85 @@ I Always Thought I'd Have Another Paycheck</textarea>
       }
 
       // ============================================================
-      // TAB 1: STORY & SCRIPT BUILDER
+      // TAB 1: TODAY'S THOUGHT (NO SCRIPT / NO TELEPROMPTER)
       // ============================================================
+      function locationLabel(loc) {
+        if (loc === 'truck') return 'the truck';
+        if (loc === 'office') return 'the office';
+        return 'the garage';
+      }
+
       function buildStoryPrompt() {
         const topic = $('storyTopic').value.trim();
-        const fmt = $('storyFormat').options[$('storyFormat').selectedIndex].text;
-        const tone = $('storyTone').value;
-        const lesson = $('storyLesson').value.trim();
-        return `You are helping Bryan write a conversational talking-point outline and natural script for his YouTube channel "The Coffee Break with Bryan" (@TheCoffeeBreakwithBryan).
-Channel style: Warm, real-life stories filmed casually over coffee in his shop/garage. Everyday reflections from a grounded 58-year-old former brick mason—money, work, family, pets, lessons learned the hard way, gratitude, no fake guru hype.
-Real examples of his titles:
+        const loc = locationLabel($('storyLocation').value);
+        const mode = $('storyFormat').value;
+        const note = $('storyLesson').value.trim();
+        return `You are helping Bryan with his YouTube channel "The Coffee Break with Bryan" (@TheCoffeeBreakwithBryan).
+HOW BRYAN ACTUALLY MAKES VIDEOS:
+- Completely casual, unpolished, NO script and NO teleprompter.
+- He sits in ${loc} with a cup of coffee and just speaks what's on his mind for about 10 minutes.
+- Former brick mason, 58, plainspoken, real-life everyday thoughts (money, work, family, pets, life lessons, gratitude). Zero hype or guru talk.
+
+Real examples of his video titles:
 - "I'm 58 and That Free Dog Wasn't So Free After All"
 - "I'm 58 and Broke, but I'm a Happy Man"
 - "I Always Thought I'd Have Another Paycheck"
 
-Video format: ${fmt}
-Tone: ${tone}
-Story/topic: ${topic}
-Main takeaway: ${lesson || 'Natural life lesson that comes out of the story'}
+What's on his mind today: ${topic}
+Mode: ${mode === 'after' ? 'Already recorded ~10-min talk — just needs titles, thumbnail text, and a short casual description.' : 'About to hit record in ' + loc + ' — just wants 3 tiny reminder bullets to glance at once (NO script, NO timestamps, NO teleprompter lines).'}
+Extra detail not to forget: ${note || 'None'}
 
-Please produce:
-1. A strong opening hook (first 15–20 seconds, sounds natural spoken aloud with coffee in hand)
-2. 4–5 conversational story beats (bullet points Bryan can riff from naturally, plus a couple of memorable lines)
-3. The honest twist or lesson
-4. A warm closing question that makes viewers want to share their own story in the comments
-5. 5 YouTube title ideas paired with 2–4 word thumbnail overlay text (do NOT repeat words from the title on the thumbnail).`;
+Give me ONLY:
+${mode === 'after' ? '1. A short, natural 2-sentence YouTube description that sounds like a regular guy talking.\n2. A simple comment question.' : '1. 3 short sticky-note bullets (5–10 words each) so Bryan doesn\'t lose his train of thought.\n2. One simple casual question he can ask viewers at the end.'}
+3. 5 honest, casual YouTube title ideas paired with 2–4 word thumbnail text (do NOT repeat title words on the thumbnail).
+
+DO NOT write a script, cold open, timestamps, or polished YouTuber phrasing.`;
       }
 
       function buildOfflineBeatSheet() {
-        const topic = $('storyTopic').value.trim() || 'something that happened this week in the shop';
-        const fmt = $('storyFormat').value;
-        const lesson = $('storyLesson').value.trim() || "The real lessons usually show up after you've already paid for them.";
-        const shortMode = fmt === 'short';
+        const topic = $('storyTopic').value.trim() || "what's been on my mind this week";
+        const loc = locationLabel($('storyLocation').value);
+        const mode = $('storyFormat').value;
+        const note = $('storyLesson').value.trim();
 
-        if (shortMode) {
-          return `=== YOUTUBE SHORT OUTLINE (45–60 sec) ===
-THE COFFEE BREAK WITH BRYAN
+        if (mode === 'after') {
+          return `READY TO PACKAGE (NO RE-RECORDING NEEDED)
+Location: ${loc.charAt(0).toUpperCase() + loc.slice(1)} · ~10-min casual talk
 
-[0:00–0:04] HOOK (no "hey guys", jump right in)
-"I've got to tell you something quick before my coffee gets cold—${topic.toLowerCase()}."
+What you talked about:
+${topic}
 
-[0:04–0:22] THE SETUP
-• Set the scene in 2 quick sentences (where you were, what you thought was going to happen).
-• Name one concrete detail (a dollar amount, a tool, a look on someone's face).
-
-[0:22–0:42] THE TWIST
-• What actually happened vs. what you expected.
-• Short pause + dry smile. Let the line breathe.
-
-[0:42–0:55] TAKEAWAY + LOOP/COMMENT
-"${lesson}"
-"Be honest—would you have done it again?"`;
+Next step:
+→ Click "Skip Straight to Titles →" to pick a casual title + 2–4 word thumbnail text, then copy your short description in Tab 5.`;
         }
 
-        const timeLabel = fmt === 'shop' ? '4–6 min' : fmt === 'money' ? '10–15 min' : fmt === 'reply' ? '6–10 min' : '8–12 min';
-        return `=== COFFEE BREAK STORY BEATS (${timeLabel}) ===
-TOPIC: ${topic}
+        return `GLANCE CARD — JUST SIT & TALK (~10 MIN)
+Where: ${loc.charAt(0).toUpperCase() + loc.slice(1)}  ·  No script. No teleprompter.
 
-[0:00–0:25] COLD OPEN HOOK (skip the long intro!)
-• Sip coffee, look right into the lens:
-  "Let me be straight with you… ${topic}."
-• Promise the real story: "And stick around for a minute, because it taught me something I wish I'd figured out twenty years ago."
+• Start with what's on your mind:
+  ${topic}
 
-[0:25–2:00] 1. THE "BEFORE" PICTURE
-• Set the scene casually (the shop, morning coffee, what was going on in your week).
-• Mention what you *assumed* would happen when you started.
-• One real detail viewers can picture (time of day, weather, exact price, smell of coffee).
+• Just tell it how it happened (no need to keep it polished or tidy)
 
-[2:00–4:30] 2. WHERE IT WENT SIDEWAYS
-• Tell the moment things didn't go as planned.
-• Be honest about your own part in it—your viewers love that you don't pretend to have it all figured out.
-• Drop a light joke or shake your head at your younger self.
+• Don't forget:
+  ${note || 'Share the honest part—what you actually think or feel about it right now.'}
 
-[4:30–7:00] 3. THE HONEST REALIZATION
-• Bring it back to the lesson: "${lesson}"
-• Connect it to everyday life (work, paychecks, aging well, family, or knowing what's actually worth keeping).
-
-[7:00–END] 4. COFFEE-TABLE WRAP-UP & QUESTION
-• Keep it warm and plainspoken:
-  "Maybe I'm wrong, maybe you've been right there too. Grab another cup and tell me in the comments—have you ever had one of those moments?"
-• Mention next video naturally without a hard sales pitch.
-
----
-SUGGESTED CHAPTERS:
-0:00 Grab a Coffee
-0:30 How It All Started
-2:15 Where It Went Sideways
-4:45 What I Learned From It
-7:15 Your Turn in the Comments`;
+• Whenever you feel done (~8–12 min), wrap up with a quick question:
+  "What do you all think? Let me know in the comments."`;
       }
 
       $('btnBuildBeatSheet').addEventListener('click', () => {
         $('storyOutput').value = buildOfflineBeatSheet();
-        toast('Story beats ready!');
+        toast('Sticky note ready!');
+      });
+
+      $('storyLocation').addEventListener('change', () => {
+        $('storyOutput').value = buildOfflineBeatSheet();
+        if (typeof rebuildSeo === 'function') rebuildSeo();
+      });
+
+      $('storyFormat').addEventListener('change', () => {
+        $('storyOutput').value = buildOfflineBeatSheet();
       });
 
       $('btnCopyScriptPrompt').addEventListener('click', () => {
@@ -998,18 +986,18 @@ SUGGESTED CHAPTERS:
           copyText(prompt, 'No AI key set — prompt copied to clipboard!');
           return;
         }
-        $('storyOutput').value = 'Writing script in Bryan\'s voice...';
+        $('storyOutput').value = 'Pulling 3 quick reminders + title ideas...';
         try {
           const text = await callFreeLLM(prompt);
           $('storyOutput').value = text || buildOfflineBeatSheet();
-          toast('Script generated with free AI!');
+          toast('Done with free AI!');
         } catch (err) {
           $('storyOutput').value = buildOfflineBeatSheet() + `\n\n[Note: Direct AI call failed (${err.message}). Check your API key, model name, or daily free rate limit. You can also click "Copy Prompt for ChatGPT/Gemini" anytime!]`;
-          toast('Fell back to offline beat sheet.');
+          toast('Fell back to offline sticky note.');
         }
       });
 
-      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Story copied!'));
+      $('btnCopyStory').addEventListener('click', () => copyText($('storyOutput').value, 'Copied!'));
       $('btnSendStoryToTitles').addEventListener('click', () => {
         const topic = $('storyTopic').value.trim();
         if (topic) {
@@ -1024,7 +1012,8 @@ SUGGESTED CHAPTERS:
         btn.addEventListener('click', () => {
           $('storyTopic').value = btn.dataset.spark;
           $('storyOutput').value = buildOfflineBeatSheet();
-          toast('Loaded topic spark!');
+          if (typeof rebuildSeo === 'function') rebuildSeo();
+          toast('Loaded thought!');
         });
       });
 
@@ -1047,10 +1036,12 @@ SUGGESTED CHAPTERS:
           const d = state.drafts[Number(b.dataset.idx)];
           if (!d) return;
           $('storyTopic').value = d.topic || '';
-          if (d.format) $('storyFormat').value = d.format;
+          if (d.location) $('storyLocation').value = d.location;
+          if (d.format && (d.format === 'before' || d.format === 'after')) $('storyFormat').value = d.format;
           if (d.title) $('inputVideoTitle').value = d.title;
           if (d.thumb1) { $('inputThumbLine1').value = d.thumb1; $('thumbText1').value = d.thumb1; }
           if (d.thumb2) { $('inputThumbLine2').value = d.thumb2; $('thumbText2').value = d.thumb2; }
+          $('storyOutput').value = buildOfflineBeatSheet();
           scorePairing();
           drawThumb();
           toast('Draft loaded!');
@@ -1066,6 +1057,7 @@ SUGGESTED CHAPTERS:
         const entry = {
           id: 'd-' + Date.now(),
           topic: $('storyTopic').value.trim(),
+          location: $('storyLocation').value,
           format: $('storyFormat').value,
           title: $('inputVideoTitle').value.trim(),
           thumb1: $('inputThumbLine1').value.trim(),
@@ -1228,7 +1220,7 @@ SUGGESTED CHAPTERS:
 
       function buildTitlePrompt() {
         const kw = cleanSubject($('titleKeyword').value);
-        return `Generate 8 authentic YouTube video titles paired with 2-4 word thumbnail text for "The Coffee Break with Bryan" (a warm, honest 58-year-old former brick mason sharing real-life stories from his shop/garage over coffee).
+        return `Generate 8 authentic YouTube video titles paired with 2-4 word thumbnail text for "The Coffee Break with Bryan" (casual, unpolished ~10-minute talks filmed in his garage, truck, or office—no script, no teleprompter—just a 58-year-old former brick mason speaking what's on his mind over coffee).
 Topic: ${kw}
 Rules:
 - Avoid clickbait hype ("INSANE!", "SHOCKING!", "YOU WON'T BELIEVE").
@@ -1336,21 +1328,22 @@ Return STRICT JSON array only: [{"title":"...","t1":"WORD","t2":"WORD"}]`;
           g.addColorStop(0, '#181c20');
           g.addColorStop(0.5, '#30363c');
           g.addColorStop(1, '#5c4b3b');
-        } else if (preset === 'porch') {
-          g.addColorStop(0, '#1f2c3a');
-          g.addColorStop(0.55, '#7c5338');
-          g.addColorStop(1, '#d99b52');
+        } else if (preset === 'truck') {
+          g.addColorStop(0, '#131d29');
+          g.addColorStop(0.55, '#2b3f52');
+          g.addColorStop(1, '#c28550');
+        } else if (preset === 'office') {
+          g.addColorStop(0, '#1f2329');
+          g.addColorStop(0.55, '#3b3733');
+          g.addColorStop(1, '#8c7258');
         } else if (preset === 'charcoal') {
           g.addColorStop(0, '#0c0c0e');
           g.addColorStop(0.6, '#1f2026');
           g.addColorStop(1, '#34363e');
-        } else if (preset === 'amber') {
+        } else {
           g.addColorStop(0, '#2f1608');
           g.addColorStop(0.5, '#7a3e13');
           g.addColorStop(1, '#d98a2b');
-        } else {
-          g.addColorStop(0, '#efe6d8');
-          g.addColorStop(1, '#c8b69d');
         }
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
@@ -1845,24 +1838,20 @@ Return STRICT JSON array only: [{"title":"...","t1":"WORD","t2":"WORD"}]`;
         const title = $('inputVideoTitle').value.trim();
         const topic = $('storyTopic').value.trim();
         const q = $('seoQuestion').value.trim();
+        const loc = locationLabel($('storyLocation').value);
+        const withChapters = $('seoIncludeChapters').checked;
 
-        $('seoDesc').value = `${title} — grab a cup of coffee and pull up a chair.
+        const chaptersBlock = withChapters ? `\n\nChapters:\n0:00 Sitting down with coffee\n1:00 What's been on my mind\n5:00 The honest part\n8:30 Wrapping up` : '';
 
-${topic ? `In today's video: ${topic}.` : 'Today we\'re talking through a real-life story and the honest lesson that came out of it.'}
+        $('seoDesc').value = `${title}
 
-${q}
+Sitting in ${loc} with a cup of coffee today talking through what's on my mind. ${topic ? topic + '.' : ''}
 
-Chapters:
-0:00 Grab a Coffee
-0:30 How It Started
-2:15 Where It Went Sideways
-4:45 The Real Lesson
-7:15 Your Turn in the Comments
+${q}${chaptersBlock}
 
-—
-Welcome to The Coffee Break with Bryan (@TheCoffeeBreakwithBryan)! Real-life stories, everyday lessons, shop talks, and honest conversations over a hot cup of coffee.
+Thanks for stopping by The Coffee Break with Bryan (@TheCoffeeBreakwithBryan) — just real-life thoughts, honest stories, and everyday conversation over coffee.
 
-#TheCoffeeBreakWithBryan #RealLifeStories #LifeLessons #EverydayWisdom`;
+#TheCoffeeBreakWithBryan #RealLifeStories #CoffeeTalk`;
 
         const baseTags = [
           'the coffee break with bryan',
@@ -1872,15 +1861,16 @@ Welcome to The Coffee Break with Bryan (@TheCoffeeBreakwithBryan)! Real-life sto
           'honest life stories',
           'life after 50',
           'life at 58',
-          'shop talk',
-          'storytime',
-          'blue collar wisdom'
+          'garage talk',
+          'casual talk'
         ];
         const kwWords = topic.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3 && !STOP_WORDS.has(w)).slice(0, 4);
         const combined = [...new Set([...baseTags, ...kwWords.map(w => `${w} story`), ...kwWords])].join(', ');
         $('seoTags').value = combined.slice(0, 495);
         updateTagCount();
       }
+
+      $('seoIncludeChapters').addEventListener('change', rebuildSeo);
 
       function updateTagCount() {
         const len = $('seoTags').value.length;
@@ -1895,15 +1885,12 @@ Welcome to The Coffee Break with Bryan (@TheCoffeeBreakwithBryan)! Real-life sto
       $('btnCopyPinned').addEventListener('click', () => copyText($('seoPinned').value, 'Pinned comment copied!'));
 
       const UPLOAD_STEPS = [
-        'Hook in the first 15 seconds (no long "hey guys" intro)',
-        'Thumbnail text has 2–4 bold words and does NOT repeat the title',
-        'Checked thumbnail on Mobile Dark & Light mode in Feed Preview',
-        'Description first 2 lines hook the viewer before "...more"',
-        'Chapters start at 0:00 with at least 3 timestamps',
-        'End screen links to 1 related Coffee Break story',
-        'Added video to the right playlist',
-        'Pinned a friendly question comment right after publishing',
-        'Set "Not made for kids" and checked captions'
+        'Quick listen to make sure voice sounds clear (truck/garage/office)',
+        'Title sounds like how I would actually say it',
+        'Thumbnail text is short (2–4 words) and easy to read on a phone',
+        'Short description + casual question pasted in',
+        'Pinned a friendly comment to kick off the conversation',
+        'Set "Not made for kids" and hit Publish'
       ];
 
       function renderChecklist() {
